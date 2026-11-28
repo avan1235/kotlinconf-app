@@ -24,8 +24,8 @@ built, see [Unsupported](#unsupported).
 - Nothing to check out besides the app: Bazel fetches rules_kotlin itself, from the commit of the
   `kmp` branch that `MODULE.bazel` pins (see [rules_kotlin](#rules_kotlin)). That commit has the rules
   this migration needs: `kt_multiplatform_library` along the default KMP hierarchy and named
-  platform-set `aliases` (`platforms`, `aliases`, common `srcs`/`deps`/`exports`/`plugins` and
-  `<attr>_<group, alias or platform>` lists inherited by each covered platform, with K2 fragments
+  platform-set `aliases` (`platforms`, `aliases`, common `srcs`/`deps`/`exports`/`plugins`/`opts`/`resources`
+  and `<attr>_<group, alias or platform>` lists inherited by each covered platform, with K2 fragments
   declared per targeted group and alias and refined by platform inclusion; a fragment has no deps,
   and the dexing aspect of `android_binary` and the mobile-install of rules_android follow each
   platform library's `deps`), the
@@ -59,7 +59,7 @@ built, see [Unsupported](#unsupported).
 
 `MODULE.bazel` takes rules_kotlin, with its Kotlin Multiplatform rules and the `kmp_maven`
 extension, from a commit of the `kmp` branch of
-[JetBrains/rules_kotlin](https://github.com/JetBrains/rules_kotlin/tree/kmp) (`c19dc221`), the
+[JetBrains/rules_kotlin](https://github.com/JetBrains/rules_kotlin/tree/kmp) (`a1295caa`), the
 way the README of rules_kotlin installs an unreleased revision ("From HEAD (Bzlmod)"):
 
 ```starlark
@@ -87,7 +87,7 @@ Every Kotlin compilation in the workspace runs through the Kotlin Build Tools AP
   the JVM and Android `KotlinCompile` multiplex worker from `K2JVMCompiler` to
   `JvmCompilationOperation` (`kotlin-build-tools-impl` + `kotlin-compiler-embeddable` +
   `jvm-abi-gen` in a cached isolated classloader).
-- `experimental_native_build_tools_api` is on by default in rules_kotlin (`c19dc221`): every
+- `experimental_native_build_tools_api` is on by default in rules_kotlin (`a1295caa`): every
   `kt_native_library` compiles its `.klib` (and `.header.klib`) through
   `NativeKlibCompilationOperation` in-process on Kotlin/Native `2.5.20-dev-5696` (`konan_launcher`
   with `SharedApiClassesClassLoader`, producing byte-identical klibs to `konanc`; pass
@@ -109,21 +109,36 @@ rules_kotlin):
   list a library in `associates` still see its internal declarations.
 - `build --@rules_kotlin//kotlin/settings:experimental_native_header_klibs=true` in `.bazelrc`
   makes every `kt_native_library` write a header klib (`<name>.header.klib`) in the same compilation,
-  and the Kotlin/Native compilations of its dependents read it. The links (the framework of
-  `//app/iosApp`) read the full klibs, so the framework still relinks after every edit to a library
-  it links.
+  and the Kotlin/Native compilations of its dependents read it.
+- `build --@rules_kotlin//kotlin/settings:experimental_native_static_caches=true` in `.bazelrc`
+  makes every `kt_native_library` and `kt_klib_import` (`@kmp_maven`) below a Kotlin/Native link
+  compile its klib once into a static cache (`<name>.kncache` and `<name>.kncache_abi`), and debug
+  links (`//app/iosApp:shared` without `-c opt`, `//app/shared:tests_ios_lib`) read those caches and
+  the Kotlin/Native distribution's system cache (`klib/cache/<target>-gSTATIC-system`, present on
+  macOS arm64 for `macos_arm64`, `ios_arm64` and `ios_simulator_arm64`) instead of compiling every
+  klib again. Links still read full klibs, so the framework or test library still relinks after an
+  edit to a library it links and that library's `.kncache` rebuilds, while `@kmp_maven` caches stay
+  cached across app edits and a dependent's `.kncache` stays cached when the edited library's header
+  klib and `.kncache_abi` (the external files its code references) stay the same. Links with `-opt`
+  (`-c opt`) bypass the debug caches and compile every klib, and a cached `kt_native_xctest_library`
+  adds `-Wl,-dead_strip` to its test bundle link so unused wrappers in the distribution's platform
+  caches do not pull unlinked system symbols into `//app/shared:tests_ios` (`//app/iosApp:KotlinConf`
+  passes `-dead_strip` in `linkopts` for the same reason on KMPNotifier's cinterop cache).
 
-The body of a function that is not `inline` and a new private declaration keep both the same; an
-internal or public signature, a `const val`, a default argument or the body of an `inline` function
-change them. In a file with an `inline` function, any edit that changes the length of the file
-changes the header klib: keep `inline` functions in files of their own. A header klib leaves out
-the private subclasses of a public sealed type, so a `when` without `else` over it in a dependent
-compiles and fails at run time; a build with the setting off rejects it, so run
-`bazel test //... --@rules_kotlin//kotlin/settings:experimental_native_header_klibs=false` too
+The body of a function that is not `inline` and a new private declaration keep both the ABI jar and
+the header klib the same; an internal or public signature, a `const val`, a default argument or the
+body of an `inline` function change them. In a file with an `inline` function, any edit that changes
+the length of the file changes the header klib: keep `inline` functions in files of their own. A
+header klib leaves out the private subclasses of a public sealed type, so a `when` without `else`
+over it in a dependent compiles and fails at run time; a build with the setting off rejects it, so
+run `bazel test //... --@rules_kotlin//kotlin/settings:experimental_native_header_klibs=false` too
 when changing a sealed hierarchy. A target that the ABI plugin breaks takes the tag
 `kt_abi_plugin_incompatible`, a `kt_native_library` whose compiler plugins break
 `-Xheader-klib-path` (it is experimental, upstream tried it only with kotlinx.serialization) takes
-`kt_native_header_klib_incompatible`; its dependents then compile against the full jar or klib.
+`kt_native_header_klib_incompatible` (its dependents then compile against the full jar or klib), and
+a `kt_native_library` or `kt_klib_import` that breaks static caching takes
+`kt_native_static_cache_incompatible` (turning static caches off for itself and the libraries above
+it; debug native binaries also grow in size when linked from static caches).
 
 ### Local checkout of rules_kotlin
 
@@ -349,7 +364,7 @@ reached a stable Kotlin release yet:
 - **2.4.21** on the JVM and Android toolchain (`KOTLIN` in `MODULE.bazel`, used for the Compose
   compiler plugin, `kotlin-stdlib` and `kotlin-test`);
 - **2.5.20-dev-5696** on Kotlin/Native (`KOTLIN_NATIVE` in `MODULE.bazel`, the default of
-  `kotlin_native` in rules_kotlin `c19dc221`; `2.4.21` remains in rules_kotlin's LLVM/libffi table
+  `kotlin_native` in rules_kotlin `a1295caa`; `2.4.21` remains in rules_kotlin's LLVM/libffi table
   for `kotlin_native.version(version = "2.4.21")`, which falls back to `konanc`).
 
 Because compiler plugins execute inside the compiler of each platform, the root `BUILD.bazel`
@@ -524,7 +539,8 @@ The tests are a `kt_multiplatform_test` for `jvm`, `android` and `ios_simulator_
   `@swiftpkg_firebase_ios_sdk//:FirebaseMessaging` with `-ObjC -lsqlite3` in `ios` for
   KMPNotifier's `FIRMessaging` reference (`kt_native_xctest_library` marks only the XCTest case
   `alwayslink`, so the Kotlin/Native `.a` archive links on demand without pulling Skiko's
-  duplicate archive members into the test bundle).
+  duplicate archive members into the test bundle, and adds `-Wl,-dead_strip` when linked against
+  static caches).
 
 ```shell
 bazel build //app/shared:shared_jvm
@@ -659,8 +675,9 @@ repository and no script or build phase involved:
   with `exports = ["//app/shared"]` and `transitive_exports = False`: the whole dependency closure is
   linked in, but only the API of `app/shared` is in `Headers/shared.h` (`SharedMain_iosKt`, the
   notification handlers, …); with the transitive `api` exports of the module (Compose, Ktor) the
-  Objective-C header would be huge. `-c opt` links it with `-opt` (several times slower), the default
-  compilation mode gives the debug framework. The `framework_files` output group of the target
+  Objective-C header would be huge. `-c opt` links it with `-opt` (several times slower, and
+  bypassing static caches), the default compilation mode gives the debug framework linked from
+  `.kncache` static caches. The `framework_files` output group of the target
   feeds an `apple_static_framework_import` (`:shared_import`), which the Swift library depends on.
 - `:KotlinConf_lib` — a `swift_library` of `iosApp/*.swift` (module `iosApp`, Swift 5 mode):
   `import shared` is the framework above, `FirebaseCore` and `FirebaseMessaging` come from the
@@ -677,7 +694,10 @@ repository and no script or build phase involved:
   bundle `iosApp/AppIcon.icon`, from which `actool` also renders the sizes for iOS before 26; it is
   the only icon source, as rules_apple rejects an `.icon` bundle together with an `.appiconset`) and
   the version (below). It links with `-ObjC` and `-lsqlite3`, which the Firebase static libraries
-  need (Bazel compiles Objective-C without modules, so their autolink hints are absent).
+  need (Bazel compiles Objective-C without modules, so their autolink hints are absent), and
+  `-dead_strip` (`-Wl,-dead_strip`), which drops unused cinterop wrappers from the Kotlin/Native
+  static caches (such as KMPNotifier's CocoaPods `FirebaseMessagingVersionNumber` globals, absent
+  from SwiftPM's `FirebaseMessaging`).
 - Firebase: `Package.swift` and `Package.resolved` in `app/iosApp` declare the
   `firebase-ios-sdk` package (11.15.0, the pins the old Xcode project resolved), and the
   `swift_deps` extension of rules_swift_package_manager in `MODULE.bazel` builds `FirebaseCore` and

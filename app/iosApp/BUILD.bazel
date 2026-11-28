@@ -138,10 +138,15 @@ ios_application(
     # Firebase is linked from static libraries whose Objective-C categories the linker would
     # otherwise drop (SwiftPackageManager.md of firebase-ios-sdk), and Firebase Messaging stores
     # its messages with the sqlite3 of the SDK, which SwiftPM links by autolinking (Bazel compiles
-    # Objective-C without modules, so without the autolink hints).
+    # Objective-C without modules, so without the autolink hints). -dead_strip (which rules_apple
+    # wraps as -Wl,-dead_strip) drops unused wrappers from the Kotlin/Native static caches (such as
+    # KMPNotifier's CocoaPods cinterop FirebaseMessagingVersionNumber/String globals, which
+    # SwiftPM's FirebaseMessaging does not define), matching what kt_native_xctest_library adds for
+    # //app/shared:tests_ios.
     linkopts = [
         "-ObjC",
         "-lsqlite3",
+        "-dead_strip",
     ],
     minimum_os_version = "16.0",
     # Device builds (--ios_multi_cpus=arm64) sign with the profile of the team, which must be
