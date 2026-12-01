@@ -42,6 +42,5 @@ app/desktopApp/files
 # Bazel
 /bazel-*
 /user.bazelrc
-/MODULE.bazel.lock
 # The cache of the desktop app run from the source tree
 store.properties

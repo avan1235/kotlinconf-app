@@ -2,6 +2,10 @@
 common --java_runtime_version=remotejdk_21
 common --tool_java_runtime_version=remotejdk_21
 
+# Keep the resolved Kotlin Multiplatform Maven libraries pinned in the committed MODULE.bazel.lock.
+# Update it explicitly with `bazel mod deps --lockfile_mode=update` after changing an install.
+common --lockfile_mode=error
+
 # The Android build tools use Java 17 language features, and abseil-cpp, which they build, C++17
 # (as in the examples of rules_kotlin). The license versions are the SDK and NDK releases of
 # MODULE.bazel (android.sdk, android.ndk).

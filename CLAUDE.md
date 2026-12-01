@@ -34,9 +34,9 @@ bazel test //backend:tests
 # Run shared module tests (JVM, Android local test, and iOS simulator on macOS)
 bazel test //app/shared:tests
 
-# Re-pin the dependency manifests after changing the artifacts in MODULE.bazel
-bazel run @kmp_maven//pin                    # kmp_manifest.json (Kotlin Multiplatform libraries)
-REPIN=1 bazel run @maven_kotlinconf//:pin    # maven_install.json (JVM-only libraries)
+# Update dependency pins after changing MODULE.bazel
+bazel mod deps --lockfile_mode=update       # MODULE.bazel.lock (Kotlin Multiplatform libraries)
+REPIN=1 bazel run @maven_kotlinconf//:pin   # maven_install.json (JVM-only libraries)
 ```
 
 The IDE project model is the Bazel plugin's (`.bazelproject`), not Gradle's. `bazel run //app/iosApp:xcodeproj` generates an Xcode project (git-ignored) for the Swift sources.
@@ -65,7 +65,7 @@ The IDE project model is the Bazel plugin's (`.bazelproject`), not Gradle's. `ba
                         and the Metro Kotlin/Native compiler plugin adapter (metro_compat.bzl).
 ```
 
-Each multiplatform module is a `kt_multiplatform_library`: `//core` is an alias that selects the variant of its consumer (`//core:core_jvm`, `:core_android`, `:core_native`), and `:core.fragments` (`bazel run`) prints its derived K2 fragment graph; same for `//app/ui-components:ui_components` and `//app/shared`. Kotlin Multiplatform libraries come from `@kmp_maven//:<group>_<artifact>` (pinned in `kmp_manifest.json`), JVM-only ones from `@maven_kotlinconf//:...` (pinned in `maven_install.json`).
+Each multiplatform module is a `kt_multiplatform_library`: `//core` is an alias that selects the variant of its consumer (`//core:core_jvm`, `:core_android`, `:core_native`), and `:core.fragments` (`bazel run`) prints its derived K2 fragment graph; same for `//app/ui-components:ui_components` and `//app/shared`. Kotlin Multiplatform libraries come from `@kmp_maven//:<group>_<artifact>` (resolved in the committed `MODULE.bazel.lock`), JVM-only ones from `@maven_kotlinconf//:...` (pinned in `maven_install.json`).
 
 ## Client Architecture
 
@@ -130,7 +130,7 @@ Each screen has a corresponding `*ViewModel` that takes `ConferenceService` as a
 
 **Version management**: The version is declared once, in `version.bzl` (`VERSION_NAME`, `VERSION_CODE`); the Android manifest values, the iOS `Info.plist` (`apple_bundle_version`) and the `app_version` string resource of `app/shared` are derived from it at build time. Edit `version.bzl` only; there is no `prepareRelease`. `aboutlibraries.json` (the AboutLibraries export in `app/shared/src/commonMain/composeResources/files/`) is a committed resource refreshed by hand when dependencies change.
 
-**Dependency versions**: Declared in `MODULE.bazel` (`KOTLIN`, `KOTLIN_NATIVE`, `COMPOSE`, `KTOR`, `METRO`, ...), not in a version catalog. After changing them, re-pin `kmp_manifest.json` and/or `maven_install.json` (commands above) and commit the result. The JVM/Android Kotlin compiler is 2.4.21 (`KOTLIN`), while Kotlin/Native is 2.5.20-dev-5696 (`KOTLIN_NATIVE`, pinned by rules_kotlin for the Kotlin/Native Build Tools API).
+**Dependency versions**: Declared in `MODULE.bazel` (`KOTLIN`, `KOTLIN_NATIVE`, `COMPOSE`, `KTOR`, `METRO`, ...), not in a version catalog. After changing KMP resolution inputs, run `bazel mod deps --lockfile_mode=update` and commit `MODULE.bazel.lock`; after changing JVM-only artifacts, re-pin `maven_install.json` as above. The JVM/Android Kotlin compiler is 2.4.21 (`KOTLIN`), while Kotlin/Native is 2.5.20-dev-5696 (`KOTLIN_NATIVE`, pinned by rules_kotlin for the Kotlin/Native Build Tools API).
 
 **Resources**: Compose resources are generated at build time by `//bazel:compose_resources.bzl` (nothing generated is committed). `app/shared` uses resource class `Res` / `org.jetbrains.kotlinconf.generated.resources`, `app/ui-components` its own `UiRes` / `org.jetbrains.kotlinconf.ui.generated.resources`. Don't mix them.
 

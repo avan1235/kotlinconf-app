@@ -32,11 +32,11 @@ built, see [Unsupported](#unsupported).
   Kotlin/Native link dependencies pinned per release,
   `kt_native_framework.transitive_exports`, and the `kmp_maven` fixes (including
   `extra_dependencies`, dependency-only redirects and variant target naming).
-- `bazel run @kmp_maven//pin`, which re-pins `kmp_manifest.json` (see [Dependencies](#dependencies)),
-  downloads the bazel-kmp-resolver binary of the host from its published
-  [0.4.0 release](https://github.com/avan1235/bazel-kmp-resolver/releases/tag/0.4.0) and checks it
-  against the sha256 the pinned rules_kotlin commit declares. It is the only command that downloads
-  the resolver: builds and tests never need it.
+- Bazel 8.5 or newer for the `kmp_maven` facts in `MODULE.bazel.lock` (the workspace pins Bazel
+  9.3.1). The committed lockfile lets builds use the resolved Kotlin Multiplatform libraries
+  without running the resolver. When an install's resolution inputs change, run
+  `bazel mod deps --lockfile_mode=update`; rules_kotlin downloads its pinned
+  [bazel-kmp-resolver](https://github.com/avan1235/bazel-kmp-resolver) release then.
 - Network access when the repositories are first fetched (the build itself runs without network in
   the sandbox): the JDK 21 the compilers run on, the Kotlin compiler and the Kotlin/Native
   distribution with its LLVM, the Android SDK (platform 37, build-tools 37.0.0) and the NDK (r29)
@@ -44,8 +44,8 @@ built, see [Unsupported](#unsupported).
   `--repo_env` flags in `.bazelrc`), the Firebase iOS SDK sources (a shallow Git clone, see
   [`app/iosApp`](#appiosapp)), and the Go SDK that gazelle of rules_swift_package_manager needs.
   The NDK is only there because `android_binary` needs a C++ toolchain for its Android split, the
-  app has no native code. `MODULE.bazel.lock` is git-ignored, so every clean clone resolves the
-  module graph again. `rules_android_maven` is not pinned and may be rate-limited by the Maven
+  app has no native code. The committed `MODULE.bazel.lock` pins the module extension facts and the
+  module graph. `rules_android_maven` is not pinned and may be rate-limited by the Maven
   mirrors on a cold fetch: retry.
 - macOS with Xcode for the iOS targets (the Kotlin/Native linker uses its SDKs, rules_apple runs
   `actool`, `codesign` and `simctl`) and for the Swift Package Manager metadata of the Firebase
@@ -53,13 +53,13 @@ built, see [Unsupported](#unsupported).
   so `bazel build //...` builds everything else; contributors without Xcode on a Mac pass
   `--deleted_packages=app/iosApp` themselves.
 - `bazel run //app/desktopApp` and `bazel build //app/androidApp` use the pinned dependency
-  manifests in the repository; no resolver binary or re-pinning is required.
+  lockfiles in the repository; no resolver run is needed while the lockfile is current.
 
 ## rules_kotlin
 
 `MODULE.bazel` takes rules_kotlin, with its Kotlin Multiplatform rules and the `kmp_maven`
 extension, from a commit of the `kmp` branch of
-[JetBrains/rules_kotlin](https://github.com/JetBrains/rules_kotlin/tree/kmp) (`a1295caa`), the
+[JetBrains/rules_kotlin](https://github.com/JetBrains/rules_kotlin/tree/kmp) (`46bbfd32`), the
 way the README of rules_kotlin installs an unreleased revision ("From HEAD (Bzlmod)"):
 
 ```starlark
@@ -72,12 +72,12 @@ archive_override(
 )
 ```
 
-The override is the only pin: a clean clone and CI fetch the same GitHub archive, Bazel rejects it
-when its content does not match `integrity`, and the repository cache (`repository-cache: true` in
-CI) keeps it under that hash. The archive holds the committed files of the commit only. The commit
-in turn pins the resolver of the pin target,
-[bazel-kmp-resolver 0.4.0](https://github.com/avan1235/bazel-kmp-resolver/releases/tag/0.4.0), with
-the sha256 of the binary of each host; only `bazel run @kmp_maven//pin` downloads it.
+The override is the only rules_kotlin pin: a clean clone and CI fetch the same GitHub archive, Bazel
+rejects it when its content does not match `integrity`, and the repository cache
+(`repository-cache: true` in CI) keeps it under that hash. The archive holds the committed files of
+the commit only. The commit pins bazel-kmp-resolver 0.5.0 and its per-host sha256 values. The
+`kmp_maven` extension downloads and runs that resolver only when the lockfile has no facts for an
+install or its resolution inputs changed.
 
 ### Kotlin Build Tools API
 
@@ -174,9 +174,10 @@ moved to it.
        | openssl dgst -sha256 -binary | openssl base64 -A
    ```
 
-4. `bazel mod show_repo rules_kotlin` prints the new URL; build and test with `bazel build //...` and
-   `bazel test //...`. When the new commit pins another resolver release, re-pin with
-   `bazel run @kmp_maven//pin` and commit `kmp_manifest.json` together with `MODULE.bazel`.
+4. `bazel mod show_repo rules_kotlin` prints the new URL. If the new commit pins a different
+   bazel-kmp-resolver release, update the resolved libraries with
+   `bazel mod deps --lockfile_mode=update` and commit `MODULE.bazel.lock` together with
+   `MODULE.bazel`. Then build and test with `bazel build //...` and `bazel test //...`.
 
 Never guess or hand-edit the integrity: compute it from the downloaded archive. GitHub does not
 promise that the archives it generates stay byte-identical, so if the fetch of an unchanged pin
@@ -189,8 +190,9 @@ again and recompute the value.
 (with the iOS app and its bundle test on macOS), builds the backend deploy jar on Linux and uploads
 the APK, the IPA and the backend deploy jar. It checks out the app alone, at the root of the
 workspace: Bazel fetches rules_kotlin from the commit `MODULE.bazel` pins (see
-[rules_kotlin](#rules_kotlin)), so the workflow needs no second checkout and no token. It does not
-run the pin target, so it never downloads the resolver. A green remote run is not claimed: the
+[rules_kotlin](#rules_kotlin)), so the workflow needs no second checkout and no token. The committed
+`MODULE.bazel.lock` keeps the KMP libraries resolved without downloading the resolver during a
+normal build. A green remote run is not claimed: the
 build was checked locally against the pinned archive. The syntax is checked with
 `actionlint .github/workflows/*.yml`.
 
@@ -263,17 +265,16 @@ failing on them, so it is the gate to run on a change; it does include the apps,
   `--deleted_packages=app/iosApp` itself.
 
 A clean rebuild (`bazel clean --expunge`, then `bazel build //...` and `bazel test //...` with no
-`user.bazelrc` and no `MODULE.bazel.lock`, against the pinned rules_kotlin archive) takes about 10
-minutes on an M-series Mac when the downloads are already in Bazel's repository cache
+`user.bazelrc` and the committed `MODULE.bazel.lock`, against the pinned rules_kotlin archive) takes
+about 10 minutes on an M-series Mac when the downloads are already in Bazel's repository cache
 (`~/Library/Caches/bazel/_bazel_<user>/cache/repos/v1`, which `--expunge` keeps): 5,700 actions in
 all, of which the module resolution, the tools of rules_kotlin, `core`, `backend` and the JVM
 libraries take the first minutes, the APK (the Go SDK the Android tools are built with, the SDK and
 NDK repositories) is ready after about seven, and the IPA is the critical path (the Kotlin/Native
 compile and link of the framework, the Firebase compile) at about ten; then seven seconds for the
-16 tests. A build does not touch the pinned files (`kmp_manifest.json`, `maven_install.json`,
-`app/iosApp/Package.resolved`), the lock file it regenerates matches the previous one for every
-extension the build evaluates, and no build or test fetches the resolver binary. Without the
-repository cache, add the download time of the toolchains listed under
+16 tests. A build does not touch the pinned files (`MODULE.bazel.lock`, `maven_install.json`,
+`app/iosApp/Package.resolved`), and no build or test fetches the resolver while the lockfile is
+current. Without the repository cache, add the download time of the toolchains listed under
 [Prerequisites](#prerequisites).
 
 Build the iOS variants by naming them, as below: a wildcard under `--platforms=…:ios_simulator_arm64`
@@ -390,14 +391,17 @@ Kotlin/Native counterparts (`plugins_native`):
 
 ## Dependencies
 
-Two pinned installs, both committed:
+The Kotlin Multiplatform resolution and the JVM-only libraries are pinned separately:
 
-- `kmp_manifest.json` — the Kotlin Multiplatform libraries (`kmp_maven.install` in `MODULE.bazel`),
-  resolved for the JVM, Android, `ios_arm64` and `ios_simulator_arm64`. A library is
+- `MODULE.bazel.lock` — the resolved Kotlin Multiplatform libraries of `kmp_maven.install` in
+  `MODULE.bazel`, for the JVM, Android, `ios_arm64` and `ios_simulator_arm64`. Bazel 8.5 or newer
+  stores the resolution as facts in this lockfile; commit it with `MODULE.bazel`. A library is
   `@kmp_maven//:<group>_<artifact>` (dots and dashes as underscores), an alias that selects the
-  variant like the module aliases do. After changing the artifacts, pin again with
-  `bazel run @kmp_maven//pin`, which downloads the bazel-kmp-resolver release rules_kotlin pins
-  (see [Prerequisites](#prerequisites)); building does not need it.
+  variant like the module aliases do. After changing an install's `artifacts`, `repositories`,
+  `platforms`, `substitutions` or `ignore_published_checksums`, or after rules_kotlin changes its
+  resolver release, run `bazel mod deps --lockfile_mode=update` and commit the updated lockfile.
+  `extra_dependencies`, `excluded_artifacts` and `fetch_sources` are applied to the resolved
+  libraries and do not require resolving them again.
 - `maven_install.json` — the JVM-only libraries (`maven.install`, hub `@maven_kotlinconf`): the
   compiler plugin jars, the backend stack and its test libraries, the desktop variants of the Compose
   resources runtime and its dependencies (`components-resources-desktop`, for the desktop app and
@@ -408,8 +412,8 @@ Two pinned installs, both committed:
   `REPIN=1 bazel run @maven_kotlinconf//:pin`.
 
 The Compose libraries needed by `app/ui-components` and `app/shared` are pinned in
-`kmp_manifest.json`, including `components-resources`, for the JVM, Android and the two iOS
-targets. Pinning them required four changes, released in bazel-kmp-resolver 0.4.0 (and the matching
+`MODULE.bazel.lock`, including `components-resources`, for the JVM, Android and the two iOS
+targets. Resolving them required four fixes released in bazel-kmp-resolver 0.4.0 (and the matching
 one in rules_kotlin): requests with and without `<type>aar</type>` collapse to one dependency
 per scope, AndroidX samples source jars do not displace the library source jar, a KMP umbrella
 requested as an AAR does not replace its Android platform-specific variant, and a variant without
@@ -418,7 +422,7 @@ artifact is kept as a `redirect` to its dependencies. The last one mattered on A
 redirects to the `androidx.compose.*` ones, so without it their aliases had no Android branch and
 fell back to the desktop jars and Skiko. Compose 1.12.1 ships an Android AAR per library again
 (`runtime-android`, `foundation-android`, …, each exporting its `androidx.compose.*` counterpart),
-so the manifest now has five redirects only: the JetBrains `savedstate`, `savedstate-compose` and
+so the resolution now has five redirects only: the JetBrains `savedstate`, `savedstate-compose` and
 `navigationevent-compose` umbrellas on Android (an `android_library` exporting the AndroidX
 libraries), `savedstate` on the JVM (a `kt_jvm_library` without sources) and `kotlin-stdlib-common`
 to `kotlin-stdlib`. To check what an Android build gets:

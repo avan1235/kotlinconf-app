@@ -15,9 +15,9 @@ module(name = "kotlinconf_app")
 bazel_dep(name = "rules_kotlin", version = "2.2.0")
 archive_override(
     module_name = "rules_kotlin",
-    urls = ["https://github.com/JetBrains/rules_kotlin/archive/a1295caa722d0f268e04d4f70a063fd46df5fa5d.tar.gz"],
-    strip_prefix = "rules_kotlin-a1295caa722d0f268e04d4f70a063fd46df5fa5d",
-    integrity = "sha256-kn32rMhE1p2k7Ktk3LqKNEfQnOhH011BR4uvyOj7E6A=",
+    urls = ["https://github.com/JetBrains/rules_kotlin/archive/46bbfd328bfd82eb4288e921f9c8cb2a2ce456af.tar.gz"],
+    strip_prefix = "rules_kotlin-46bbfd328bfd82eb4288e921f9c8cb2a2ce456af",
+    integrity = "sha256-ls05vQp939dBVPf5B4uMRfM3zArfnUAlHWq0hUioHJw=",
 )
 
 bazel_dep(name = "bazel_skylib", version = "1.9.0")
@@ -254,9 +254,9 @@ maven.install(
 
 # The Maven dependencies of the multiplatform code, the Kotlin Multiplatform libraries:
 # @kmp_maven//:<group>_<artifact> is the klib of the konan target for the Kotlin/Native rules, the
-# Android variant on an Android platform and the JVM variant otherwise. Pin with
-# `bazel run @kmp_maven//pin` after changing the install (it downloads the bazel-kmp-resolver
-# release rules_kotlin pins, see docs/bazel.md) and commit kmp_manifest.json.
+# Android variant on an Android platform and the JVM variant otherwise. The resolved libraries are
+# facts in MODULE.bazel.lock; run `bazel mod deps --lockfile_mode=update` after changing the
+# artifacts, repositories, platforms, substitutions or ignored published checksums (Bazel 8.5+).
 kmp_maven = use_extension("@rules_kotlin//src/main/starlark/core/repositories:kmp_maven.bzl", "kmp_maven")
 kmp_maven.install(
     name = "kmp_maven",
@@ -332,7 +332,6 @@ kmp_maven.install(
             "org.jetbrains.compose.ui:ui",
         ],
     },
-    manifest = "//:kmp_manifest.json",
     platforms = [
         "jvm",
         "android",
