@@ -15,9 +15,9 @@ module(name = "kotlinconf_app")
 bazel_dep(name = "rules_kotlin", version = "2.2.0")
 archive_override(
     module_name = "rules_kotlin",
-    urls = ["https://github.com/JetBrains/rules_kotlin/archive/46bbfd328bfd82eb4288e921f9c8cb2a2ce456af.tar.gz"],
-    strip_prefix = "rules_kotlin-46bbfd328bfd82eb4288e921f9c8cb2a2ce456af",
-    integrity = "sha256-ls05vQp939dBVPf5B4uMRfM3zArfnUAlHWq0hUioHJw=",
+    urls = ["https://github.com/JetBrains/rules_kotlin/archive/d30e503638f13dfda2e2d42a47acffe7c9fdeea0.tar.gz"],
+    strip_prefix = "rules_kotlin-d30e503638f13dfda2e2d42a47acffe7c9fdeea0",
+    integrity = "sha256-u5o83SXtV2F9knDyiylrQTj/Od8MmhyFlK/i5w+o/jA=",
 )
 
 bazel_dep(name = "bazel_skylib", version = "1.9.0")
