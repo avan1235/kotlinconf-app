@@ -2,15 +2,25 @@
 
 rules_kotlin pins Kotlin/Native to a 2.5.20-dev build (for the Kotlin/Native Build Tools API) apart
 from the 2.4.21 JVM compiler toolchain, while Metro 1.6.0's built-in compatibility layer currently
-targets up to Kotlin 2.5.20-dev-4223. Between 2.5.20-dev-5510 and 2.5.20-dev-5696 three internal
-compiler symbols moved:
+targets up to Kotlin 2.5.20-dev-4223. Between 2.5.20-dev-5510 and 2.5.20-dev-7220 seven sets of
+internal compiler symbols moved or changed signature:
 
-- `DiagnosticFactory{0,1,2}DelegateProvider.<init>` dropped its `KClass` parameter;
+- `DiagnosticFactory{0,1,2}DelegateProvider.<init>` dropped its `KClass` parameter and switched from
+  `AbstractSourceElementPositioningStrategy` to `PositioningStrategyKind`;
+- `SourceElementPositioningStrategies` / `AbstractSourceElementPositioningStrategy` /
+  `SourceElementPositioningStrategy` were replaced by `PositioningStrategyKinds` /
+  `PositioningStrategyKind`;
+- `FirClassLikeSymbol` and `FirCallableSymbol` narrowed `getRawStatus()` and `getResolvedStatus()`
+  return types to `FirClassLikeDeclarationStatus` / `FirCallableDeclarationStatus` (and resolved
+  subinterfaces), and `FirDeclarationStatus` / `FirResolvedDeclarationStatusImpl` / `UtilsKt.copy`
+  were split into class-like and callable status variants;
+- `FirTypeResolver.resolveType` gained a trailing `expandTypeAliasesInTypeArguments: Boolean` parameter;
+- `DeepCopySymbolRemapper.<init>` dropped its `DescriptorsRemapper` parameter;
 - `org.jetbrains.kotlin.ir.interpreter.UtilsKt.hasAnnotation` moved to `org.jetbrains.kotlin.ir.util.IrUtilsKt`;
 - `ConeTypeParameterLookupTag` moved from `org.jetbrains.kotlin.fir.symbols` to `org.jetbrains.kotlin.fir.types`.
 
 `metro_native_compiler_jar` rewrites those references in a copy of the Metro compiler jar and bundles
-thin delegate shims so `//:metro_native_plugin` runs in Kotlin/Native 2.5.20-dev-5696 while JVM and
+thin delegate shims so `//:metro_native_plugin` runs in Kotlin/Native 2.5.20-dev-7220 while JVM and
 Android keep the unmodified `//:metro_plugin`.
 """
 
@@ -66,5 +76,5 @@ metro_native_compiler_jar = rule(
             cfg = "exec",
         ),
     },
-    doc = "Adapts the Metro compiler plugin jar to the internal FIR/IR symbols of Kotlin/Native 2.5.20-dev-5696.",
+    doc = "Adapts the Metro compiler plugin jar to the internal FIR/IR symbols of Kotlin/Native 2.5.20-dev-7220.",
 )

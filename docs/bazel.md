@@ -59,7 +59,7 @@ built, see [Unsupported](#unsupported).
 
 `MODULE.bazel` takes rules_kotlin, with its Kotlin Multiplatform rules and the `kmp_maven`
 extension, from a commit of the `kmp` branch of
-[JetBrains/rules_kotlin](https://github.com/JetBrains/rules_kotlin/tree/kmp) (`d30e5036`), the
+[JetBrains/rules_kotlin](https://github.com/JetBrains/rules_kotlin/tree/kmp) (`9b7736c8`), the
 way the README of rules_kotlin installs an unreleased revision ("From HEAD (Bzlmod)"):
 
 ```starlark
@@ -87,13 +87,18 @@ Every Kotlin compilation in the workspace runs through the Kotlin Build Tools AP
   the JVM and Android `KotlinCompile` multiplex worker from `K2JVMCompiler` to
   `JvmCompilationOperation` (`kotlin-build-tools-impl` + `kotlin-compiler-embeddable` +
   `jvm-abi-gen` in a cached isolated classloader).
-- `experimental_native_build_tools_api` is on by default in rules_kotlin (`a1295caa`): every
+- `experimental_native_build_tools_api` is on by default in rules_kotlin (`9b7736c8`): every
   `kt_native_library` compiles its `.klib` (and `.header.klib`) through
-  `NativeKlibCompilationOperation` in-process on Kotlin/Native `2.5.20-dev-5696` (`konan_launcher`
+  `NativeKlibCompilationOperation` in-process on Kotlin/Native `2.5.20-dev-7220` (`konan_launcher`
   with `SharedApiClassesClassLoader`, producing byte-identical klibs to `konanc`; pass
-  `--@rules_kotlin//kotlin/settings:experimental_native_build_tools_api=false` to fall back to
-  `konanc`). Framework links (`//app/iosApp:shared`) still run `konanc`, as the Build Tools API has
-  no link operation yet.
+  `--@rules_kotlin//kotlin/settings:experimental_native_build_tools_api=false` to invoke `konanc`
+  on the command line). Every supported Kotlin/Native release in rules_kotlin provides the Build
+  Tools API (`2.5.20-dev-4986` or newer). Framework links (`//app/iosApp:shared`) still run
+  `konanc`, as the Build Tools API has no link operation yet.
+- `build --@rules_kotlin//kotlin/settings:experimental_native_persistent_workers=true` in
+  `.bazelrc` runs Kotlin/Native klib compilations and static cache actions in persistent
+  `KonanLauncher` workers so the compiler stays loaded across actions (links stay standalone
+  processes). Workers run in the execroot unless `--worker_sandboxing` is passed.
 
 ### Compilation avoidance
 
@@ -119,11 +124,24 @@ rules_kotlin):
   klib again. Links still read full klibs, so the framework or test library still relinks after an
   edit to a library it links and that library's `.kncache` rebuilds, while `@kmp_maven` caches stay
   cached across app edits and a dependent's `.kncache` stays cached when the edited library's header
-  klib and `.kncache_abi` (the external files its code references) stay the same. Links with `-opt`
-  (`-c opt`) bypass the debug caches and compile every klib, and a cached `kt_native_xctest_library`
-  adds `-Wl,-dead_strip` to its test bundle link so unused wrappers in the distribution's platform
-  caches do not pull unlinked system symbols into `//app/shared:tests_ios` (`//app/iosApp:KotlinConf`
-  passes `-dead_strip` in `linkopts` for the same reason on KMPNotifier's cinterop cache).
+  klib and `.kncache_abi` (the external files its code references) stay the same. A cached
+  `kt_native_xctest_library` adds `-Wl,-dead_strip` to its test bundle link so unused wrappers in
+  the distribution's platform caches do not pull unlinked system symbols into
+  `//app/shared:tests_ios` (`//app/iosApp:KotlinConf` passes `-dead_strip` in `linkopts` for the
+  same reason on KMPNotifier's cinterop cache).
+- `build --@rules_kotlin//kotlin/settings:experimental_native_optimized_static_caches=true` in
+  `.bazelrc` extends static caching to `-opt` links (`//app/iosApp:shared` under `-c opt`): each
+  library compiles an optimized static cache on demand and the `-opt` link reuses those caches and
+  the distribution's optimized system cache instead of compiling every klib from scratch. This
+  trades away cross-library optimization (larger and potentially slightly slower `-c opt`
+  framework); pass `--@rules_kotlin//kotlin/settings:experimental_native_optimized_static_caches=false`
+  when full cross-library optimization is needed.
+- Kotlin/Native links fail by default on unresolved declarations
+  (`experimental_native_partial_linkage=error`), duplicate top-level declarations
+  (`experimental_native_duplicate_declarations=error`), and duplicate klib `unique_name`s. Links
+  that opt into tolerating duplicate declarations or duplicate `unique_name`s skip static caches,
+  and passing cache-flavor options in `link_opts` on a cached link fails at analysis unless the link
+  is tagged `kt_native_static_cache_incompatible`.
 
 The body of a function that is not `inline` and a new private declaration keep both the ABI jar and
 the header klib the same; an internal or public signature, a `const val`, a default argument or the
@@ -136,9 +154,9 @@ when changing a sealed hierarchy. A target that the ABI plugin breaks takes the 
 `kt_abi_plugin_incompatible`, a `kt_native_library` whose compiler plugins break
 `-Xheader-klib-path` (it is experimental, upstream tried it only with kotlinx.serialization) takes
 `kt_native_header_klib_incompatible` (its dependents then compile against the full jar or klib), and
-a `kt_native_library` or `kt_klib_import` that breaks static caching takes
-`kt_native_static_cache_incompatible` (turning static caches off for itself and the libraries above
-it; debug native binaries also grow in size when linked from static caches).
+`kt_native_static_cache_incompatible` turns static caches off on a `kt_native_library` or
+`kt_klib_import` (and the libraries above it) or on a link target (compiling its klibs without
+caches; native binaries also grow in size when linked from static caches).
 
 ### Local checkout of rules_kotlin
 
@@ -364,9 +382,9 @@ reached a stable Kotlin release yet:
 
 - **2.4.21** on the JVM and Android toolchain (`KOTLIN` in `MODULE.bazel`, used for the Compose
   compiler plugin, `kotlin-stdlib` and `kotlin-test`);
-- **2.5.20-dev-5696** on Kotlin/Native (`KOTLIN_NATIVE` in `MODULE.bazel`, the default of
-  `kotlin_native` in rules_kotlin `a1295caa`; `2.4.21` remains in rules_kotlin's LLVM/libffi table
-  for `kotlin_native.version(version = "2.4.21")`, which falls back to `konanc`).
+- **2.5.20-dev-7220** on Kotlin/Native (`KOTLIN_NATIVE` in `MODULE.bazel`, the default of
+  `kotlin_native` in rules_kotlin `9b7736c8`; rules_kotlin requires a Kotlin/Native release with the
+  Build Tools API, `2.5.20-dev-4986` or newer).
 
 Because compiler plugins execute inside the compiler of each platform, the root `BUILD.bazel`
 declares the JVM/Android plugins (`plugins` / `plugins_jvm` / `plugins_android`) alongside their
@@ -374,9 +392,9 @@ Kotlin/Native counterparts (`plugins_native`):
 
 - `//:serialization_plugin` and `//:serialization_native_plugin` — kotlinx.serialization, bundled
   with the JVM toolchain for 2.4.21 and fetched via `http_file` from the Kotlin dev Maven repository
-  for `2.5.20-dev-5696`;
+  for `2.5.20-dev-7220`;
 - `//:compose_plugin` and `//:compose_native_plugin` — the Compose compiler of 2.4.21
-  (`@maven_kotlinconf`) and of `2.5.20-dev-5696` (`http_file` from the Kotlin dev Maven repository);
+  (`@maven_kotlinconf`) and of `2.5.20-dev-7220` (`http_file` from the Kotlin dev Maven repository);
 - `//:metro_plugin` and `//:metro_native_plugin` — Metro (1.6.0), with the options the Metro Gradle
   plugin sends by default for Kotlin 2.4 where they differ from the defaults of the compiler plugin
   itself: `contributes-as-inject=true` (the `@ContributesIntoMap` ViewModels and
@@ -384,10 +402,11 @@ Kotlin/Native counterparts (`plugins_native`):
   rejects them), `enable-top-level-function-injection=true` and
   `generate-contribution-hints-in-fir=true`. Metro 1.6.0 ships compatibility shims up to
   `2.5.20-dev-4223`; `//bazel:metro_compat.bzl` (`metro_native_compiler_jar`, tested by
-  `//bazel/metro_compat/tests:adapter_test`) adapts a copy of the Metro compiler jar for the three
-  internal FIR/IR symbol moves between `2.5.20-dev-5510` and `2.5.20-dev-5696` so
-  `//:metro_native_plugin` runs inside Kotlin/Native while JVM and Android use the unmodified jar.
-  Metro comes before the Compose compiler in each platform's plugin list (`-Xcompiler-plugin-order`).
+  `//bazel/metro_compat/tests:adapter_test`) adapts a copy of the Metro compiler jar for the
+  internal FIR/IR/diagnostic symbol moves and signature changes between `2.5.20-dev-5510` and
+  `2.5.20-dev-7220` so `//:metro_native_plugin` runs inside Kotlin/Native while JVM and Android use
+  the unmodified jar. Metro comes before the Compose compiler in each platform's plugin list
+  (`-Xcompiler-plugin-order`).
 
 ## Dependencies
 

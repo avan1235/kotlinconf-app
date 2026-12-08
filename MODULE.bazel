@@ -15,9 +15,9 @@ module(name = "kotlinconf_app")
 bazel_dep(name = "rules_kotlin", version = "2.2.0")
 archive_override(
     module_name = "rules_kotlin",
-    urls = ["https://github.com/JetBrains/rules_kotlin/archive/d30e503638f13dfda2e2d42a47acffe7c9fdeea0.tar.gz"],
-    strip_prefix = "rules_kotlin-d30e503638f13dfda2e2d42a47acffe7c9fdeea0",
-    integrity = "sha256-u5o83SXtV2F9knDyiylrQTj/Od8MmhyFlK/i5w+o/jA=",
+    urls = ["https://github.com/JetBrains/rules_kotlin/archive/9b7736c8fce26dc6fb4dfaf6a5da3df9e1577d98.tar.gz"],
+    strip_prefix = "rules_kotlin-9b7736c8fce26dc6fb4dfaf6a5da3df9e1577d98",
+    integrity = "sha256-mq2CX8gLFIPht91FNZ8NosVaW4B9VpWNFmqfp2xHXO0=",
 )
 
 bazel_dep(name = "bazel_skylib", version = "1.9.0")
@@ -113,10 +113,10 @@ kotlin_native.targets(targets = [
     "ios_simulator_arm64",
 ])
 
-# Kotlin/Native is pinned apart from the JVM compiler in rules_kotlin, to 2.5.20-dev-5696 (which
+# Kotlin/Native is pinned apart from the JVM compiler in rules_kotlin, to 2.5.20-dev-7220 (which
 # compiles klibs through the Kotlin Build Tools API). Compiler plugins of a Kotlin/Native
 # compilation run in that compiler, so their jars come from the matching Kotlin dev build.
-KOTLIN_NATIVE = "2.5.20-dev-5696"
+KOTLIN_NATIVE = "2.5.20-dev-7220"
 
 KOTLIN_DEV_MAVEN = "https://redirector.kotlinlang.org/maven/dev/org/jetbrains/kotlin"
 
@@ -125,14 +125,14 @@ http_file = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_
 http_file(
     name = "kotlin_native_serialization_plugin",
     downloaded_file_path = "kotlin-serialization-compiler-plugin-embeddable-" + KOTLIN_NATIVE + ".jar",
-    sha256 = "6ffc57e2933106deed266a2ac3938010345115fd40f42fe46d62d10697c4b659",
+    sha256 = "f2e497c7752fd90c08954fff8de0e5ac7710d516a96905889693683f220064be",
     urls = [KOTLIN_DEV_MAVEN + "/kotlin-serialization-compiler-plugin-embeddable/" + KOTLIN_NATIVE + "/kotlin-serialization-compiler-plugin-embeddable-" + KOTLIN_NATIVE + ".jar"],
 )
 
 http_file(
     name = "kotlin_native_compose_plugin",
     downloaded_file_path = "kotlin-compose-compiler-plugin-embeddable-" + KOTLIN_NATIVE + ".jar",
-    sha256 = "651ac62f696639f4b8b0ce9d95f381d08383ed44bf00d7279d7cdd1a7c86660d",
+    sha256 = "ed34341d53bf076ea41ed42d771459cca76c3814d75b05d2f9034486159eb18d",
     urls = [KOTLIN_DEV_MAVEN + "/kotlin-compose-compiler-plugin-embeddable/" + KOTLIN_NATIVE + "/kotlin-compose-compiler-plugin-embeddable-" + KOTLIN_NATIVE + ".jar"],
 )
 

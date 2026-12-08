@@ -1,6 +1,6 @@
 load("@rules_kotlin//kotlin:jvm.bzl", "kt_jvm_binary", "kt_jvm_library")
 
-# Compile-only stubs matching the Kotlin 2.5.20-dev-5696 compiler signatures that the shims below
+# Compile-only stubs matching the Kotlin 2.5.20-dev-7220 compiler signatures that the shims below
 # delegate to at compile time inside Kotlin/Native.
 kt_jvm_library(
     name = "stubs",

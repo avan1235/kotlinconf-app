@@ -22,6 +22,10 @@ class MetroCompatTest {
                 assertTrue("org/jetbrains/kotlinconf/bazel/metrocompat/shims/DiagnosticFactory1Shim.class" in names)
                 assertTrue("org/jetbrains/kotlinconf/bazel/metrocompat/shims/DiagnosticFactory2Shim.class" in names)
                 assertTrue("org/jetbrains/kotlinconf/bazel/metrocompat/shims/ConeTypeParameterShim.class" in names)
+                assertTrue("org/jetbrains/kotlinconf/bazel/metrocompat/shims/SourceElementPositioningStrategiesShim.class" in names)
+                assertTrue("org/jetbrains/kotlinconf/bazel/metrocompat/shims/FirDeclarationStatusShim.class" in names)
+                assertTrue("org/jetbrains/kotlinconf/bazel/metrocompat/shims/FirTypeResolverShim.class" in names)
+                assertTrue("org/jetbrains/kotlinconf/bazel/metrocompat/shims/DeepCopySymbolRemapperShim.class" in names)
 
                 val diagnosticsBytes = jar
                     .getInputStream(jar.getJarEntry("dev/zacsweers/metro/compiler/fir/MetroDiagnostics.class"))
@@ -29,6 +33,10 @@ class MetroCompatTest {
                     .decodeToString()
                 assertFalse("org/jetbrains/kotlin/diagnostics/DiagnosticFactory2DelegateProvider" in diagnosticsBytes)
                 assertTrue("org/jetbrains/kotlinconf/bazel/metrocompat/shims/DiagnosticFactory2Shim" in diagnosticsBytes)
+                assertFalse("org/jetbrains/kotlin/diagnostics/SourceElementPositioningStrategies" in diagnosticsBytes)
+                assertFalse("org/jetbrains/kotlin/diagnostics/AbstractSourceElementPositioningStrategy" in diagnosticsBytes)
+                assertTrue("org/jetbrains/kotlinconf/bazel/metrocompat/shims/SourceElementPositioningStrategiesShim" in diagnosticsBytes)
+                assertTrue("org/jetbrains/kotlin/diagnostics/PositioningStrategyKind" in diagnosticsBytes)
 
                 val irGenBytes = jar
                     .getInputStream(jar.getJarEntry("dev/zacsweers/metro/compiler/ir/graph/SyntheticGraphGenerator.class"))
@@ -43,6 +51,28 @@ class MetroCompatTest {
                     .decodeToString()
                 assertFalse("org/jetbrains/kotlin/fir/symbols/ConeTypeParameterLookupTag" in firReaderBytes)
                 assertTrue("org/jetbrains/kotlinconf/bazel/metrocompat/shims/ConeTypeParameterShim" in firReaderBytes)
+
+                val firKtBytes = jar
+                    .getInputStream(jar.getJarEntry("dev/zacsweers/metro/compiler/fir/FirKt.class"))
+                    .use { it.readBytes() }
+                    .decodeToString()
+                assertTrue("()Lorg/jetbrains/kotlin/fir/declarations/FirClassLikeDeclarationStatus;" in firKtBytes)
+                assertTrue("()Lorg/jetbrains/kotlin/fir/declarations/FirCallableDeclarationStatus;" in firKtBytes)
+                assertTrue("org/jetbrains/kotlinconf/bazel/metrocompat/shims/FirDeclarationStatusShim" in firKtBytes)
+
+                val assistedGenBytes = jar
+                    .getInputStream(jar.getJarEntry("dev/zacsweers/metro/compiler/fir/generators/AssistedFactoryFirGenerator.class"))
+                    .use { it.readBytes() }
+                    .decodeToString()
+                assertFalse("FirResolvedDeclarationStatusImpl" in assistedGenBytes)
+                assertTrue("FirResolvedClassLikeDeclarationStatusImpl" in assistedGenBytes)
+
+                val graphGenBytes = jar
+                    .getInputStream(jar.getJarEntry("dev/zacsweers/metro/compiler/fir/generators/DependencyGraphFirGenerator.class"))
+                    .use { it.readBytes() }
+                    .decodeToString()
+                assertFalse("FirResolvedDeclarationStatusImpl" in graphGenBytes)
+                assertTrue("FirResolvedCallableDeclarationStatusImpl" in graphGenBytes)
             }
         } finally {
             outJar.delete()

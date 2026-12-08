@@ -57,12 +57,27 @@ build --@rules_kotlin//kotlin/settings:experimental_build_tools_api=true
 build --@rules_kotlin//kotlin/settings:experimental_native_header_klibs=true
 
 # Every kt_native_library and kt_klib_import below a Kotlin/Native link also compiles into a static
-# cache (<name>.kncache), and debug links (//app/iosApp:shared without -c opt, //app/shared:tests_ios_lib)
-# read those caches and the distribution's system cache instead of compiling every klib again; a
-# cached kt_native_xctest_library adds -Wl,-dead_strip to its test bundle link (see "Compilation
-# avoidance" in docs/bazel.md). A target tagged kt_native_static_cache_incompatible opts out for
-# itself and its dependents.
+# cache (<name>.kncache), and links read those caches and the distribution's system cache instead
+# of compiling every klib again; a cached kt_native_xctest_library adds -Wl,-dead_strip to its test
+# bundle link (see "Compilation avoidance" in docs/bazel.md). A library tagged
+# kt_native_static_cache_incompatible opts out for itself and its dependents; the tag on a link
+# target compiles its klibs without caches (required if link_opts passes cache-flavor options).
 build --@rules_kotlin//kotlin/settings:experimental_native_static_caches=true
+
+# Also reuse per-library optimized static caches for -opt links (//app/iosApp:shared under -c opt)
+# instead of compiling every klib from scratch. Trades away cross-library optimization (larger and
+# potentially slightly slower -c opt framework); pass =false for full cross-library optimization.
+build --@rules_kotlin//kotlin/settings:experimental_native_optimized_static_caches=true
+
+# Run Kotlin/Native klib compilations and static cache actions in persistent KonanLauncher workers
+# to keep the compiler warm across actions (links remain standalone processes). Add
+# --worker_sandboxing if you need sandboxed workers instead of execroot execution.
+# Raise the C1 code cache from OpenJDK's 48 MB TieredStopAtLevel=1 default so long-lived workers
+# serving many native actions do not fill CodeCache and print a warning to stdout (corrupting the
+# Bazel worker protobuf stream).
+build --@rules_kotlin//kotlin/settings:experimental_native_persistent_workers=true
+build --worker_extra_flag=KotlinNativeKlibCompile=--jvm_flag=-XX:ReservedCodeCacheSize=256m
+build --worker_extra_flag=KotlinNativeStaticCache=--jvm_flag=-XX:ReservedCodeCacheSize=256m
 
 # rules_kotlin from a local checkout of its kmp branch next to the app instead of the commit
 # MODULE.bazel pins (see docs/bazel.md): `bazel build --config=local_rules_kotlin ...`, or

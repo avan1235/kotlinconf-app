@@ -30,8 +30,9 @@ BUNDLE_ID = "com.kotlinconf.iosapp"
 # The framework: the klib of app/shared with the whole closure of its dependencies linked in, and
 # the API of app/shared alone in the Objective-C header (Main_iosKt, the notification handlers, ...):
 # the transitive exports of the module (Compose, Ktor) would make the header huge. `-c opt` links
-# it with the optimizing compiler (`-opt`, several times slower), the default compilation mode gives
-# the debug framework.
+# it with the optimizing compiler (`-opt`, reusing per-library optimized static caches via
+# experimental_native_optimized_static_caches in .bazelrc; pass =false for full cross-library
+# optimization), the default compilation mode gives the debug framework.
 kt_native_framework(
     name = "shared",
     bundle_id = "org.jetbrains.kotlinconf.shared",
