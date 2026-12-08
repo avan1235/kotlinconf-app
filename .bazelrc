@@ -76,8 +76,8 @@ build --@rules_kotlin//kotlin/settings:experimental_native_optimized_static_cach
 # serving many native actions do not fill CodeCache and print a warning to stdout (corrupting the
 # Bazel worker protobuf stream).
 build --@rules_kotlin//kotlin/settings:experimental_native_persistent_workers=true
-build --worker_extra_flag=KotlinNativeKlibCompile=--jvm_flag=-XX:ReservedCodeCacheSize=256m
-build --worker_extra_flag=KotlinNativeStaticCache=--jvm_flag=-XX:ReservedCodeCacheSize=256m
+build --worker_extra_flag=KotlinNativeKlibCompile=--wrapper_script_flag=--jvm_flag=-XX:ReservedCodeCacheSize=256m
+build --worker_extra_flag=KotlinNativeStaticCache=--wrapper_script_flag=--jvm_flag=-XX:ReservedCodeCacheSize=256m
 
 # rules_kotlin from a local checkout of its kmp branch next to the app instead of the commit
 # MODULE.bazel pins (see docs/bazel.md): `bazel build --config=local_rules_kotlin ...`, or

@@ -18,25 +18,35 @@ class MetroCompatTest {
             adaptMetroJar(metroJar, shimsJar, outJar)
             JarFile(outJar).use { jar ->
                 val names = jar.entries().asSequence().map { it.name }.toSet()
-                assertTrue("org/jetbrains/kotlinconf/bazel/metrocompat/shims/DiagnosticFactory0Shim.class" in names)
-                assertTrue("org/jetbrains/kotlinconf/bazel/metrocompat/shims/DiagnosticFactory1Shim.class" in names)
-                assertTrue("org/jetbrains/kotlinconf/bazel/metrocompat/shims/DiagnosticFactory2Shim.class" in names)
+                assertFalse("org/jetbrains/kotlinconf/bazel/metrocompat/shims/DiagnosticFactory0Shim.class" in names)
                 assertTrue("org/jetbrains/kotlinconf/bazel/metrocompat/shims/ConeTypeParameterShim.class" in names)
                 assertTrue("org/jetbrains/kotlinconf/bazel/metrocompat/shims/SourceElementPositioningStrategiesShim.class" in names)
                 assertTrue("org/jetbrains/kotlinconf/bazel/metrocompat/shims/FirDeclarationStatusShim.class" in names)
                 assertTrue("org/jetbrains/kotlinconf/bazel/metrocompat/shims/FirTypeResolverShim.class" in names)
                 assertTrue("org/jetbrains/kotlinconf/bazel/metrocompat/shims/DeepCopySymbolRemapperShim.class" in names)
 
+                val compat6103Bytes = jar
+                    .getInputStream(jar.getJarEntry("dev/zacsweers/metro/compiler/compat/k2520_dev_6103/CompatContextImpl.class"))
+                    .use { it.readBytes() }
+                    .decodeToString()
+                assertTrue("org/jetbrains/kotlin/diagnostics/DiagnosticFactory2DelegateProvider" in compat6103Bytes)
+                assertFalse("org/jetbrains/kotlin/diagnostics/AbstractSourceElementPositioningStrategy" in compat6103Bytes)
+                assertTrue("org/jetbrains/kotlin/diagnostics/PositioningStrategyKind" in compat6103Bytes)
+
                 val diagnosticsBytes = jar
                     .getInputStream(jar.getJarEntry("dev/zacsweers/metro/compiler/fir/MetroDiagnostics.class"))
                     .use { it.readBytes() }
                     .decodeToString()
-                assertFalse("org/jetbrains/kotlin/diagnostics/DiagnosticFactory2DelegateProvider" in diagnosticsBytes)
-                assertTrue("org/jetbrains/kotlinconf/bazel/metrocompat/shims/DiagnosticFactory2Shim" in diagnosticsBytes)
                 assertFalse("org/jetbrains/kotlin/diagnostics/SourceElementPositioningStrategies" in diagnosticsBytes)
                 assertFalse("org/jetbrains/kotlin/diagnostics/AbstractSourceElementPositioningStrategy" in diagnosticsBytes)
                 assertTrue("org/jetbrains/kotlinconf/bazel/metrocompat/shims/SourceElementPositioningStrategiesShim" in diagnosticsBytes)
                 assertTrue("org/jetbrains/kotlin/diagnostics/PositioningStrategyKind" in diagnosticsBytes)
+
+                val compat250Bytes = jar
+                    .getInputStream(jar.getJarEntry("dev/zacsweers/metro/compiler/compat/k250/CompatContextImpl.class"))
+                    .use { it.readBytes() }
+                    .decodeToString()
+                assertTrue("org/jetbrains/kotlinconf/bazel/metrocompat/shims/FirDeclarationStatusShim" in compat250Bytes)
 
                 val irGenBytes = jar
                     .getInputStream(jar.getJarEntry("dev/zacsweers/metro/compiler/ir/graph/SyntheticGraphGenerator.class"))

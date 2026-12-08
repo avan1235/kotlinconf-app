@@ -1624,7 +1624,7 @@
     },
     "@@rules_kotlin+//src/main/starlark/core/repositories:kmp_maven.bzl%kmp_maven": {
       "kmp_maven": {
-        "digest": -950932155,
+        "digest": 590882172,
         "inputs": {
           "artifacts": [
             "androidx.activity:activity-compose:1.13.0",
@@ -1640,9 +1640,9 @@
             "com.russhwolf:multiplatform-settings-test:1.3.0",
             "com.russhwolf:multiplatform-settings:1.3.0",
             "com.squareup.okio:okio:3.16.4",
-            "dev.zacsweers.metro:metrox-android:1.6.0",
-            "dev.zacsweers.metro:metrox-viewmodel-compose:1.6.0",
-            "dev.zacsweers.metro:runtime:1.6.0",
+            "dev.zacsweers.metro:metrox-android:1.6.1",
+            "dev.zacsweers.metro:metrox-viewmodel-compose:1.6.1",
+            "dev.zacsweers.metro:runtime:1.6.1",
             "io.coil-kt.coil3:coil-compose:3.6.3",
             "io.coil-kt.coil3:coil-network-ktor3:3.6.3",
             "io.coil-kt.coil3:coil-svg:3.6.3",
@@ -1823,10 +1823,10 @@
           "com.squareup.okhttp3:okhttp:5.5.0",
           "com.squareup.okio:okio:3.18.1",
           "com.squareup.okio:okio:3.18.2",
-          "dev.zacsweers.metro:metrox-android:1.6.0",
-          "dev.zacsweers.metro:metrox-viewmodel-compose:1.6.0",
-          "dev.zacsweers.metro:metrox-viewmodel:1.6.0",
-          "dev.zacsweers.metro:runtime:1.6.0",
+          "dev.zacsweers.metro:metrox-android:1.6.1",
+          "dev.zacsweers.metro:metrox-viewmodel-compose:1.6.1",
+          "dev.zacsweers.metro:metrox-viewmodel:1.6.1",
+          "dev.zacsweers.metro:runtime:1.6.1",
           "io.coil-kt.coil3:coil-compose-core:3.6.3",
           "io.coil-kt.coil3:coil-compose:3.6.3",
           "io.coil-kt.coil3:coil-core:3.6.3",
@@ -9290,16 +9290,16 @@
           "variantId": "com.squareup.okio:okio-jvm:3.18.2"
         }
       ],
-      "kmp_maven dev.zacsweers.metro:metrox-android:1.6.0": [
+      "kmp_maven dev.zacsweers.metro:metrox-android:1.6.1": [
         {
           "artifact": {
             "artifactId": "metrox-android",
             "groupId": "dev.zacsweers.metro",
             "integrity": "sha512-hV4LSm7s8k3UzRFIKcaxo1/lHd7tgaAYxYLIp4xER1xV1F7URj+mg+H0q7UNZ87X9PtuULd3+2uHSj+LxuJJsg==",
             "urls": [
-              "https://repo1.maven.org/maven2/dev/zacsweers/metro/metrox-android/1.6.0/metrox-android-1.6.0.aar"
+              "https://repo1.maven.org/maven2/dev/zacsweers/metro/metrox-android/1.6.1/metrox-android-1.6.1.aar"
             ],
-            "version": "1.6.0"
+            "version": "1.6.1"
           },
           "dependencies": [
             "androidx.activity:activity-compose",
@@ -9310,39 +9310,39 @@
             "dev.zacsweers.metro:runtime",
             "org.jetbrains.kotlin:kotlin-stdlib"
           ],
-          "id": "dev.zacsweers.metro:metrox-android:1.6.0",
+          "id": "dev.zacsweers.metro:metrox-android:1.6.1",
           "packaging": "aar",
           "sourceJar": {
             "artifactId": "metrox-android",
             "groupId": "dev.zacsweers.metro",
             "integrity": "sha512-n9YzCE0zVohKnfiiTDf+r16co9X+6M7P3CLV6ikMQ04W8SlR2Mh5co28xQftIe6nHr5BTyTLw33aGkVyF8Fv+w==",
             "urls": [
-              "https://repo1.maven.org/maven2/dev/zacsweers/metro/metrox-android/1.6.0/metrox-android-1.6.0-sources.jar"
+              "https://repo1.maven.org/maven2/dev/zacsweers/metro/metrox-android/1.6.1/metrox-android-1.6.1-sources.jar"
             ],
-            "version": "1.6.0"
+            "version": "1.6.1"
           },
           "type": "android",
-          "variantId": "dev.zacsweers.metro:metrox-android:1.6.0"
+          "variantId": "dev.zacsweers.metro:metrox-android:1.6.1"
         }
       ],
-      "kmp_maven dev.zacsweers.metro:metrox-viewmodel-compose:1.6.0": [
+      "kmp_maven dev.zacsweers.metro:metrox-viewmodel-compose:1.6.1": [
         {
           "dependencies": [],
           "exportedDependencies": [
             "dev.zacsweers.metro:metrox-viewmodel",
             "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose"
           ],
-          "id": "dev.zacsweers.metro:metrox-viewmodel-compose:1.6.0",
+          "id": "dev.zacsweers.metro:metrox-viewmodel-compose:1.6.1",
           "klibs": [
             {
               "artifact": {
                 "artifactId": "metrox-viewmodel-compose-iosarm64",
                 "groupId": "dev.zacsweers.metro",
-                "integrity": "sha512-kR+lSXrzThUsxzZuUOCQ1UcaMWVZqm+VP5tQxMl/PxInBQXHXstSDaSswxjtdZ7QSX9PCv7dTIjKHRytSLTgLg==",
+                "integrity": "sha512-11BXyyy8SvwK6mfc7BM2INNfzm15S0BN8IHXz+nB62g63G1z3e0nw1Fjl+ogAu2nSiA6fBKlfZ9txoDB9QP+Gw==",
                 "urls": [
-                  "https://repo1.maven.org/maven2/dev/zacsweers/metro/metrox-viewmodel-compose-iosarm64/1.6.0/metrox-viewmodel-compose-iosarm64-1.6.0.klib"
+                  "https://repo1.maven.org/maven2/dev/zacsweers/metro/metrox-viewmodel-compose-iosarm64/1.6.1/metrox-viewmodel-compose-iosarm64-1.6.1.klib"
                 ],
-                "version": "1.6.0"
+                "version": "1.6.1"
               },
               "role": "main"
             }
@@ -9353,12 +9353,12 @@
             "groupId": "dev.zacsweers.metro",
             "integrity": "sha512-2hxmkgBs6ZGw7EsC5SAZwrFM7TIH37PZdW1y65G00PQ/hqGvKycoE+1KJUQ7E4h5ebKTHSCN4kGVlPnED+tufQ==",
             "urls": [
-              "https://repo1.maven.org/maven2/dev/zacsweers/metro/metrox-viewmodel-compose-iosarm64/1.6.0/metrox-viewmodel-compose-iosarm64-1.6.0-sources.jar"
+              "https://repo1.maven.org/maven2/dev/zacsweers/metro/metrox-viewmodel-compose-iosarm64/1.6.1/metrox-viewmodel-compose-iosarm64-1.6.1-sources.jar"
             ],
-            "version": "1.6.0"
+            "version": "1.6.1"
           },
           "type": "klib",
-          "variantId": "dev.zacsweers.metro:metrox-viewmodel-compose-iosarm64:1.6.0"
+          "variantId": "dev.zacsweers.metro:metrox-viewmodel-compose-iosarm64:1.6.1"
         },
         {
           "dependencies": [],
@@ -9366,17 +9366,17 @@
             "dev.zacsweers.metro:metrox-viewmodel",
             "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose"
           ],
-          "id": "dev.zacsweers.metro:metrox-viewmodel-compose:1.6.0",
+          "id": "dev.zacsweers.metro:metrox-viewmodel-compose:1.6.1",
           "klibs": [
             {
               "artifact": {
                 "artifactId": "metrox-viewmodel-compose-iossimulatorarm64",
                 "groupId": "dev.zacsweers.metro",
-                "integrity": "sha512-KOk+y5aV57SGaZpITYI3pbGNFOYizm/Z9Ru/rAIDabC/qmJfSSonfPR+B5JfA5N31Al+gtymzB8a/eiHJWRU0g==",
+                "integrity": "sha512-HjNNb6bnsK19e1rMos8EZGbnmZxixeLcpQTDylaKwKPIiMFMMlROJogYGfg5MxDvKDut/ZINysET/w4To5IlYQ==",
                 "urls": [
-                  "https://repo1.maven.org/maven2/dev/zacsweers/metro/metrox-viewmodel-compose-iossimulatorarm64/1.6.0/metrox-viewmodel-compose-iossimulatorarm64-1.6.0.klib"
+                  "https://repo1.maven.org/maven2/dev/zacsweers/metro/metrox-viewmodel-compose-iossimulatorarm64/1.6.1/metrox-viewmodel-compose-iossimulatorarm64-1.6.1.klib"
                 ],
-                "version": "1.6.0"
+                "version": "1.6.1"
               },
               "role": "main"
             }
@@ -9387,12 +9387,12 @@
             "groupId": "dev.zacsweers.metro",
             "integrity": "sha512-2hxmkgBs6ZGw7EsC5SAZwrFM7TIH37PZdW1y65G00PQ/hqGvKycoE+1KJUQ7E4h5ebKTHSCN4kGVlPnED+tufQ==",
             "urls": [
-              "https://repo1.maven.org/maven2/dev/zacsweers/metro/metrox-viewmodel-compose-iossimulatorarm64/1.6.0/metrox-viewmodel-compose-iossimulatorarm64-1.6.0-sources.jar"
+              "https://repo1.maven.org/maven2/dev/zacsweers/metro/metrox-viewmodel-compose-iossimulatorarm64/1.6.1/metrox-viewmodel-compose-iossimulatorarm64-1.6.1-sources.jar"
             ],
-            "version": "1.6.0"
+            "version": "1.6.1"
           },
           "type": "klib",
-          "variantId": "dev.zacsweers.metro:metrox-viewmodel-compose-iossimulatorarm64:1.6.0"
+          "variantId": "dev.zacsweers.metro:metrox-viewmodel-compose-iossimulatorarm64:1.6.1"
         },
         {
           "artifact": {
@@ -9400,9 +9400,9 @@
             "groupId": "dev.zacsweers.metro",
             "integrity": "sha512-LPqoxJjfkiIUFa9xmMvT9zHh+VCD1lUI9xOwH3dpAMx5oCwCKPDRiEhhzlwaRA0tR7GlqEqAZBfv35Xsq38kHw==",
             "urls": [
-              "https://repo1.maven.org/maven2/dev/zacsweers/metro/metrox-viewmodel-compose-jvm/1.6.0/metrox-viewmodel-compose-jvm-1.6.0.jar"
+              "https://repo1.maven.org/maven2/dev/zacsweers/metro/metrox-viewmodel-compose-jvm/1.6.1/metrox-viewmodel-compose-jvm-1.6.1.jar"
             ],
-            "version": "1.6.0"
+            "version": "1.6.1"
           },
           "dependencies": [],
           "exportedDependencies": [
@@ -9410,19 +9410,19 @@
             "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose",
             "org.jetbrains.kotlin:kotlin-stdlib"
           ],
-          "id": "dev.zacsweers.metro:metrox-viewmodel-compose:1.6.0",
+          "id": "dev.zacsweers.metro:metrox-viewmodel-compose:1.6.1",
           "packaging": "jar",
           "sourceJar": {
             "artifactId": "metrox-viewmodel-compose-jvm",
             "groupId": "dev.zacsweers.metro",
             "integrity": "sha512-2hxmkgBs6ZGw7EsC5SAZwrFM7TIH37PZdW1y65G00PQ/hqGvKycoE+1KJUQ7E4h5ebKTHSCN4kGVlPnED+tufQ==",
             "urls": [
-              "https://repo1.maven.org/maven2/dev/zacsweers/metro/metrox-viewmodel-compose-jvm/1.6.0/metrox-viewmodel-compose-jvm-1.6.0-sources.jar"
+              "https://repo1.maven.org/maven2/dev/zacsweers/metro/metrox-viewmodel-compose-jvm/1.6.1/metrox-viewmodel-compose-jvm-1.6.1-sources.jar"
             ],
-            "version": "1.6.0"
+            "version": "1.6.1"
           },
           "type": "android",
-          "variantId": "dev.zacsweers.metro:metrox-viewmodel-compose-jvm:1.6.0"
+          "variantId": "dev.zacsweers.metro:metrox-viewmodel-compose-jvm:1.6.1"
         },
         {
           "dependencies": [],
@@ -9431,47 +9431,47 @@
             "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose",
             "org.jetbrains.kotlin:kotlin-stdlib"
           ],
-          "id": "dev.zacsweers.metro:metrox-viewmodel-compose:1.6.0",
+          "id": "dev.zacsweers.metro:metrox-viewmodel-compose:1.6.1",
           "jar": {
             "artifactId": "metrox-viewmodel-compose-jvm",
             "groupId": "dev.zacsweers.metro",
             "integrity": "sha512-LPqoxJjfkiIUFa9xmMvT9zHh+VCD1lUI9xOwH3dpAMx5oCwCKPDRiEhhzlwaRA0tR7GlqEqAZBfv35Xsq38kHw==",
             "urls": [
-              "https://repo1.maven.org/maven2/dev/zacsweers/metro/metrox-viewmodel-compose-jvm/1.6.0/metrox-viewmodel-compose-jvm-1.6.0.jar"
+              "https://repo1.maven.org/maven2/dev/zacsweers/metro/metrox-viewmodel-compose-jvm/1.6.1/metrox-viewmodel-compose-jvm-1.6.1.jar"
             ],
-            "version": "1.6.0"
+            "version": "1.6.1"
           },
           "sourceJar": {
             "artifactId": "metrox-viewmodel-compose-jvm",
             "groupId": "dev.zacsweers.metro",
             "integrity": "sha512-2hxmkgBs6ZGw7EsC5SAZwrFM7TIH37PZdW1y65G00PQ/hqGvKycoE+1KJUQ7E4h5ebKTHSCN4kGVlPnED+tufQ==",
             "urls": [
-              "https://repo1.maven.org/maven2/dev/zacsweers/metro/metrox-viewmodel-compose-jvm/1.6.0/metrox-viewmodel-compose-jvm-1.6.0-sources.jar"
+              "https://repo1.maven.org/maven2/dev/zacsweers/metro/metrox-viewmodel-compose-jvm/1.6.1/metrox-viewmodel-compose-jvm-1.6.1-sources.jar"
             ],
-            "version": "1.6.0"
+            "version": "1.6.1"
           },
           "type": "jvm",
-          "variantId": "dev.zacsweers.metro:metrox-viewmodel-compose-jvm:1.6.0"
+          "variantId": "dev.zacsweers.metro:metrox-viewmodel-compose-jvm:1.6.1"
         }
       ],
-      "kmp_maven dev.zacsweers.metro:metrox-viewmodel:1.6.0": [
+      "kmp_maven dev.zacsweers.metro:metrox-viewmodel:1.6.1": [
         {
           "dependencies": [],
           "exportedDependencies": [
             "dev.zacsweers.metro:runtime",
             "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel"
           ],
-          "id": "dev.zacsweers.metro:metrox-viewmodel:1.6.0",
+          "id": "dev.zacsweers.metro:metrox-viewmodel:1.6.1",
           "klibs": [
             {
               "artifact": {
                 "artifactId": "metrox-viewmodel-iosarm64",
                 "groupId": "dev.zacsweers.metro",
-                "integrity": "sha512-qjmCT3o3jPx90X3seCvdslX3GfjdEIsN4QG9t0WgkMcnOY60vb3vJkqU/LV6N7+ZZl6sUKWNkDsYQ5VwgwFfWg==",
+                "integrity": "sha512-Fo6k/oAQk02IERrgfcvmuUJkEmwZ1XUbSqyZFaLv4QzXePk1PVbRHURjCbB46h8vePOwHl0HyLl10kNEB/oXkw==",
                 "urls": [
-                  "https://repo1.maven.org/maven2/dev/zacsweers/metro/metrox-viewmodel-iosarm64/1.6.0/metrox-viewmodel-iosarm64-1.6.0.klib"
+                  "https://repo1.maven.org/maven2/dev/zacsweers/metro/metrox-viewmodel-iosarm64/1.6.1/metrox-viewmodel-iosarm64-1.6.1.klib"
                 ],
-                "version": "1.6.0"
+                "version": "1.6.1"
               },
               "role": "main"
             }
@@ -9482,12 +9482,12 @@
             "groupId": "dev.zacsweers.metro",
             "integrity": "sha512-DqVAmkA9mI1oI9rYrCJ5i7t4SzsXTQV78ehHne72JRbGTRfx7WUnaXDDk4Nk/chYdCVRfy2qFSItcTOJMuRj7Q==",
             "urls": [
-              "https://repo1.maven.org/maven2/dev/zacsweers/metro/metrox-viewmodel-iosarm64/1.6.0/metrox-viewmodel-iosarm64-1.6.0-sources.jar"
+              "https://repo1.maven.org/maven2/dev/zacsweers/metro/metrox-viewmodel-iosarm64/1.6.1/metrox-viewmodel-iosarm64-1.6.1-sources.jar"
             ],
-            "version": "1.6.0"
+            "version": "1.6.1"
           },
           "type": "klib",
-          "variantId": "dev.zacsweers.metro:metrox-viewmodel-iosarm64:1.6.0"
+          "variantId": "dev.zacsweers.metro:metrox-viewmodel-iosarm64:1.6.1"
         },
         {
           "dependencies": [],
@@ -9495,17 +9495,17 @@
             "dev.zacsweers.metro:runtime",
             "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel"
           ],
-          "id": "dev.zacsweers.metro:metrox-viewmodel:1.6.0",
+          "id": "dev.zacsweers.metro:metrox-viewmodel:1.6.1",
           "klibs": [
             {
               "artifact": {
                 "artifactId": "metrox-viewmodel-iossimulatorarm64",
                 "groupId": "dev.zacsweers.metro",
-                "integrity": "sha512-1BkI13UiAEMbFClzBAFh2OlENW188KCaF8PLwoDDCKwsbGlCW9FN3E+tcp3dQHk4FDd6D47JYnW6vpn/oK8y+A==",
+                "integrity": "sha512-zK5lvOpDwCbtLsdg+YHcRT7KcQ9VLTe7hrIOBuVVlgKTzjR/T/dQQ6RL2BWCpsx0+fDkS9eVVXtCtwC5DHoklw==",
                 "urls": [
-                  "https://repo1.maven.org/maven2/dev/zacsweers/metro/metrox-viewmodel-iossimulatorarm64/1.6.0/metrox-viewmodel-iossimulatorarm64-1.6.0.klib"
+                  "https://repo1.maven.org/maven2/dev/zacsweers/metro/metrox-viewmodel-iossimulatorarm64/1.6.1/metrox-viewmodel-iossimulatorarm64-1.6.1.klib"
                 ],
-                "version": "1.6.0"
+                "version": "1.6.1"
               },
               "role": "main"
             }
@@ -9516,12 +9516,12 @@
             "groupId": "dev.zacsweers.metro",
             "integrity": "sha512-DqVAmkA9mI1oI9rYrCJ5i7t4SzsXTQV78ehHne72JRbGTRfx7WUnaXDDk4Nk/chYdCVRfy2qFSItcTOJMuRj7Q==",
             "urls": [
-              "https://repo1.maven.org/maven2/dev/zacsweers/metro/metrox-viewmodel-iossimulatorarm64/1.6.0/metrox-viewmodel-iossimulatorarm64-1.6.0-sources.jar"
+              "https://repo1.maven.org/maven2/dev/zacsweers/metro/metrox-viewmodel-iossimulatorarm64/1.6.1/metrox-viewmodel-iossimulatorarm64-1.6.1-sources.jar"
             ],
-            "version": "1.6.0"
+            "version": "1.6.1"
           },
           "type": "klib",
-          "variantId": "dev.zacsweers.metro:metrox-viewmodel-iossimulatorarm64:1.6.0"
+          "variantId": "dev.zacsweers.metro:metrox-viewmodel-iossimulatorarm64:1.6.1"
         },
         {
           "artifact": {
@@ -9529,9 +9529,9 @@
             "groupId": "dev.zacsweers.metro",
             "integrity": "sha512-dJwGL13FhoM//LLba9A0xXXhCfxm/VrOkeuAvtQtBdw2qV1sYr8/kvGJv0YcKVACdx0JNZAD3lygsInHwy8a4g==",
             "urls": [
-              "https://repo1.maven.org/maven2/dev/zacsweers/metro/metrox-viewmodel-jvm/1.6.0/metrox-viewmodel-jvm-1.6.0.jar"
+              "https://repo1.maven.org/maven2/dev/zacsweers/metro/metrox-viewmodel-jvm/1.6.1/metrox-viewmodel-jvm-1.6.1.jar"
             ],
-            "version": "1.6.0"
+            "version": "1.6.1"
           },
           "dependencies": [],
           "exportedDependencies": [
@@ -9539,19 +9539,19 @@
             "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel",
             "org.jetbrains.kotlin:kotlin-stdlib"
           ],
-          "id": "dev.zacsweers.metro:metrox-viewmodel:1.6.0",
+          "id": "dev.zacsweers.metro:metrox-viewmodel:1.6.1",
           "packaging": "jar",
           "sourceJar": {
             "artifactId": "metrox-viewmodel-jvm",
             "groupId": "dev.zacsweers.metro",
             "integrity": "sha512-DqVAmkA9mI1oI9rYrCJ5i7t4SzsXTQV78ehHne72JRbGTRfx7WUnaXDDk4Nk/chYdCVRfy2qFSItcTOJMuRj7Q==",
             "urls": [
-              "https://repo1.maven.org/maven2/dev/zacsweers/metro/metrox-viewmodel-jvm/1.6.0/metrox-viewmodel-jvm-1.6.0-sources.jar"
+              "https://repo1.maven.org/maven2/dev/zacsweers/metro/metrox-viewmodel-jvm/1.6.1/metrox-viewmodel-jvm-1.6.1-sources.jar"
             ],
-            "version": "1.6.0"
+            "version": "1.6.1"
           },
           "type": "android",
-          "variantId": "dev.zacsweers.metro:metrox-viewmodel-jvm:1.6.0"
+          "variantId": "dev.zacsweers.metro:metrox-viewmodel-jvm:1.6.1"
         },
         {
           "dependencies": [],
@@ -9560,44 +9560,44 @@
             "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel",
             "org.jetbrains.kotlin:kotlin-stdlib"
           ],
-          "id": "dev.zacsweers.metro:metrox-viewmodel:1.6.0",
+          "id": "dev.zacsweers.metro:metrox-viewmodel:1.6.1",
           "jar": {
             "artifactId": "metrox-viewmodel-jvm",
             "groupId": "dev.zacsweers.metro",
             "integrity": "sha512-dJwGL13FhoM//LLba9A0xXXhCfxm/VrOkeuAvtQtBdw2qV1sYr8/kvGJv0YcKVACdx0JNZAD3lygsInHwy8a4g==",
             "urls": [
-              "https://repo1.maven.org/maven2/dev/zacsweers/metro/metrox-viewmodel-jvm/1.6.0/metrox-viewmodel-jvm-1.6.0.jar"
+              "https://repo1.maven.org/maven2/dev/zacsweers/metro/metrox-viewmodel-jvm/1.6.1/metrox-viewmodel-jvm-1.6.1.jar"
             ],
-            "version": "1.6.0"
+            "version": "1.6.1"
           },
           "sourceJar": {
             "artifactId": "metrox-viewmodel-jvm",
             "groupId": "dev.zacsweers.metro",
             "integrity": "sha512-DqVAmkA9mI1oI9rYrCJ5i7t4SzsXTQV78ehHne72JRbGTRfx7WUnaXDDk4Nk/chYdCVRfy2qFSItcTOJMuRj7Q==",
             "urls": [
-              "https://repo1.maven.org/maven2/dev/zacsweers/metro/metrox-viewmodel-jvm/1.6.0/metrox-viewmodel-jvm-1.6.0-sources.jar"
+              "https://repo1.maven.org/maven2/dev/zacsweers/metro/metrox-viewmodel-jvm/1.6.1/metrox-viewmodel-jvm-1.6.1-sources.jar"
             ],
-            "version": "1.6.0"
+            "version": "1.6.1"
           },
           "type": "jvm",
-          "variantId": "dev.zacsweers.metro:metrox-viewmodel-jvm:1.6.0"
+          "variantId": "dev.zacsweers.metro:metrox-viewmodel-jvm:1.6.1"
         }
       ],
-      "kmp_maven dev.zacsweers.metro:runtime:1.6.0": [
+      "kmp_maven dev.zacsweers.metro:runtime:1.6.1": [
         {
           "dependencies": [],
           "exportedDependencies": [],
-          "id": "dev.zacsweers.metro:runtime:1.6.0",
+          "id": "dev.zacsweers.metro:runtime:1.6.1",
           "klibs": [
             {
               "artifact": {
                 "artifactId": "runtime-iosarm64",
                 "groupId": "dev.zacsweers.metro",
-                "integrity": "sha512-4nFNUsWS3tzKelaljVBqS1tnfBC1XBRYk5QTuw1C5EdtwPgU5q7OS7JttCXDPewcaQ9SYwwfrjEFhY8WnyAMYQ==",
+                "integrity": "sha512-LiktU6uXqKEWJgNV6WMEv+CBtaROJIkJ6NnttZAtWTwu7i65gTVhkMajb7531LvjFM8Mx/SIiQ0+HiTzw6OvdA==",
                 "urls": [
-                  "https://repo1.maven.org/maven2/dev/zacsweers/metro/runtime-iosarm64/1.6.0/runtime-iosarm64-1.6.0.klib"
+                  "https://repo1.maven.org/maven2/dev/zacsweers/metro/runtime-iosarm64/1.6.1/runtime-iosarm64-1.6.1.klib"
                 ],
-                "version": "1.6.0"
+                "version": "1.6.1"
               },
               "role": "main"
             }
@@ -9606,29 +9606,29 @@
           "sourceJar": {
             "artifactId": "runtime-iosarm64",
             "groupId": "dev.zacsweers.metro",
-            "integrity": "sha512-xYjg1TQ3dhKIGdJTfa+qgFRjfgS7mSdCOYgYddhJcSwiLYK0AuIzonQKVCYMFC0im3NAgdOnvfDJfHzlWJzV8g==",
+            "integrity": "sha512-BOfQkg4RN4Eyxhtt19BLAqXreCCdPjcsISiZMbw+5v40C5/axMIJxmSZDbgBhMujE29uez62YI4d7bCCOb+0UQ==",
             "urls": [
-              "https://repo1.maven.org/maven2/dev/zacsweers/metro/runtime-iosarm64/1.6.0/runtime-iosarm64-1.6.0-sources.jar"
+              "https://repo1.maven.org/maven2/dev/zacsweers/metro/runtime-iosarm64/1.6.1/runtime-iosarm64-1.6.1-sources.jar"
             ],
-            "version": "1.6.0"
+            "version": "1.6.1"
           },
           "type": "klib",
-          "variantId": "dev.zacsweers.metro:runtime-iosarm64:1.6.0"
+          "variantId": "dev.zacsweers.metro:runtime-iosarm64:1.6.1"
         },
         {
           "dependencies": [],
           "exportedDependencies": [],
-          "id": "dev.zacsweers.metro:runtime:1.6.0",
+          "id": "dev.zacsweers.metro:runtime:1.6.1",
           "klibs": [
             {
               "artifact": {
                 "artifactId": "runtime-iossimulatorarm64",
                 "groupId": "dev.zacsweers.metro",
-                "integrity": "sha512-A8o/rYlljVB29v/pKFGnA+v//6dV2GZAPQjpAk+VcUvVPS5Y54L+geKUeKt1M+xwnCEDlUHMIWQEVi8iR0guNw==",
+                "integrity": "sha512-OXTg0OLYfBzf5fPfzMWDr2m0COFumCJFKduT5JZ2TxqTsKupBhwnVIrXjrehH7edWC/KX8gMWnRqdflQdvZC5w==",
                 "urls": [
-                  "https://repo1.maven.org/maven2/dev/zacsweers/metro/runtime-iossimulatorarm64/1.6.0/runtime-iossimulatorarm64-1.6.0.klib"
+                  "https://repo1.maven.org/maven2/dev/zacsweers/metro/runtime-iossimulatorarm64/1.6.1/runtime-iossimulatorarm64-1.6.1.klib"
                 ],
-                "version": "1.6.0"
+                "version": "1.6.1"
               },
               "role": "main"
             }
@@ -9637,69 +9637,69 @@
           "sourceJar": {
             "artifactId": "runtime-iossimulatorarm64",
             "groupId": "dev.zacsweers.metro",
-            "integrity": "sha512-xYjg1TQ3dhKIGdJTfa+qgFRjfgS7mSdCOYgYddhJcSwiLYK0AuIzonQKVCYMFC0im3NAgdOnvfDJfHzlWJzV8g==",
+            "integrity": "sha512-BOfQkg4RN4Eyxhtt19BLAqXreCCdPjcsISiZMbw+5v40C5/axMIJxmSZDbgBhMujE29uez62YI4d7bCCOb+0UQ==",
             "urls": [
-              "https://repo1.maven.org/maven2/dev/zacsweers/metro/runtime-iossimulatorarm64/1.6.0/runtime-iossimulatorarm64-1.6.0-sources.jar"
+              "https://repo1.maven.org/maven2/dev/zacsweers/metro/runtime-iossimulatorarm64/1.6.1/runtime-iossimulatorarm64-1.6.1-sources.jar"
             ],
-            "version": "1.6.0"
+            "version": "1.6.1"
           },
           "type": "klib",
-          "variantId": "dev.zacsweers.metro:runtime-iossimulatorarm64:1.6.0"
+          "variantId": "dev.zacsweers.metro:runtime-iossimulatorarm64:1.6.1"
         },
         {
           "artifact": {
             "artifactId": "runtime-jvm",
             "groupId": "dev.zacsweers.metro",
-            "integrity": "sha512-DDM/GfSZqXC6RuUsMu0StKxW+rev7NtM26/C2FQn9jyR6+DFGtsfonAkF/e9FM8GmRePfVfN85LIK06/4iovgA==",
+            "integrity": "sha512-IYmfF2lG7f1Wc5A+U5B8AjhG5zkw0ATlYpVqzABYb9Pe5s5sz0wLXEHseEVPEiXt64z2u5mmxVF1FyxPbx5pDQ==",
             "urls": [
-              "https://repo1.maven.org/maven2/dev/zacsweers/metro/runtime-jvm/1.6.0/runtime-jvm-1.6.0.jar"
+              "https://repo1.maven.org/maven2/dev/zacsweers/metro/runtime-jvm/1.6.1/runtime-jvm-1.6.1.jar"
             ],
-            "version": "1.6.0"
+            "version": "1.6.1"
           },
           "dependencies": [],
           "exportedDependencies": [
             "org.jetbrains.kotlin:kotlin-stdlib"
           ],
-          "id": "dev.zacsweers.metro:runtime:1.6.0",
+          "id": "dev.zacsweers.metro:runtime:1.6.1",
           "packaging": "jar",
           "sourceJar": {
             "artifactId": "runtime-jvm",
             "groupId": "dev.zacsweers.metro",
-            "integrity": "sha512-6mc0IhKJBMMEflFYggbhjaPg+p9FvgFnVDyfDVY3IA3C0MjVyiO66/Q3TI71mDFizk/OSGv0rUXR0VFsoRV9Qw==",
+            "integrity": "sha512-t3Vhuc2KyJlF5sipd/guD5++5yRrKvnIA8/czF/vSpTS2miUhcZgX6kli1o7DiN01jAUNxmkR0V1LC/ymRlznQ==",
             "urls": [
-              "https://repo1.maven.org/maven2/dev/zacsweers/metro/runtime-jvm/1.6.0/runtime-jvm-1.6.0-sources.jar"
+              "https://repo1.maven.org/maven2/dev/zacsweers/metro/runtime-jvm/1.6.1/runtime-jvm-1.6.1-sources.jar"
             ],
-            "version": "1.6.0"
+            "version": "1.6.1"
           },
           "type": "android",
-          "variantId": "dev.zacsweers.metro:runtime-jvm:1.6.0"
+          "variantId": "dev.zacsweers.metro:runtime-jvm:1.6.1"
         },
         {
           "dependencies": [],
           "exportedDependencies": [
             "org.jetbrains.kotlin:kotlin-stdlib"
           ],
-          "id": "dev.zacsweers.metro:runtime:1.6.0",
+          "id": "dev.zacsweers.metro:runtime:1.6.1",
           "jar": {
             "artifactId": "runtime-jvm",
             "groupId": "dev.zacsweers.metro",
-            "integrity": "sha512-DDM/GfSZqXC6RuUsMu0StKxW+rev7NtM26/C2FQn9jyR6+DFGtsfonAkF/e9FM8GmRePfVfN85LIK06/4iovgA==",
+            "integrity": "sha512-IYmfF2lG7f1Wc5A+U5B8AjhG5zkw0ATlYpVqzABYb9Pe5s5sz0wLXEHseEVPEiXt64z2u5mmxVF1FyxPbx5pDQ==",
             "urls": [
-              "https://repo1.maven.org/maven2/dev/zacsweers/metro/runtime-jvm/1.6.0/runtime-jvm-1.6.0.jar"
+              "https://repo1.maven.org/maven2/dev/zacsweers/metro/runtime-jvm/1.6.1/runtime-jvm-1.6.1.jar"
             ],
-            "version": "1.6.0"
+            "version": "1.6.1"
           },
           "sourceJar": {
             "artifactId": "runtime-jvm",
             "groupId": "dev.zacsweers.metro",
-            "integrity": "sha512-6mc0IhKJBMMEflFYggbhjaPg+p9FvgFnVDyfDVY3IA3C0MjVyiO66/Q3TI71mDFizk/OSGv0rUXR0VFsoRV9Qw==",
+            "integrity": "sha512-t3Vhuc2KyJlF5sipd/guD5++5yRrKvnIA8/czF/vSpTS2miUhcZgX6kli1o7DiN01jAUNxmkR0V1LC/ymRlznQ==",
             "urls": [
-              "https://repo1.maven.org/maven2/dev/zacsweers/metro/runtime-jvm/1.6.0/runtime-jvm-1.6.0-sources.jar"
+              "https://repo1.maven.org/maven2/dev/zacsweers/metro/runtime-jvm/1.6.1/runtime-jvm-1.6.1-sources.jar"
             ],
-            "version": "1.6.0"
+            "version": "1.6.1"
           },
           "type": "jvm",
-          "variantId": "dev.zacsweers.metro:runtime-jvm:1.6.0"
+          "variantId": "dev.zacsweers.metro:runtime-jvm:1.6.1"
         }
       ],
       "kmp_maven io.coil-kt.coil3:coil-compose-core:3.6.3": [

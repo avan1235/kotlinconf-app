@@ -11,15 +11,6 @@ import java.util.jar.JarOutputStream
 
 private const val SHIM_PKG = "org/jetbrains/kotlinconf/bazel/metrocompat/shims"
 
-private val DIAGNOSTIC_UTF8_MAP = mapOf(
-    "org/jetbrains/kotlin/diagnostics/DiagnosticFactory0DelegateProvider" to "$SHIM_PKG/DiagnosticFactory0Shim",
-    "Lorg/jetbrains/kotlin/diagnostics/DiagnosticFactory0DelegateProvider;" to "L$SHIM_PKG/DiagnosticFactory0Shim;",
-    "org/jetbrains/kotlin/diagnostics/DiagnosticFactory1DelegateProvider" to "$SHIM_PKG/DiagnosticFactory1Shim",
-    "Lorg/jetbrains/kotlin/diagnostics/DiagnosticFactory1DelegateProvider;" to "L$SHIM_PKG/DiagnosticFactory1Shim;",
-    "org/jetbrains/kotlin/diagnostics/DiagnosticFactory2DelegateProvider" to "$SHIM_PKG/DiagnosticFactory2Shim",
-    "Lorg/jetbrains/kotlin/diagnostics/DiagnosticFactory2DelegateProvider;" to "L$SHIM_PKG/DiagnosticFactory2Shim;",
-)
-
 private val IR_INTERPRETER_UTF8_MAP = mapOf(
     "org/jetbrains/kotlin/ir/interpreter/UtilsKt" to "org/jetbrains/kotlin/ir/util/IrUtilsKt",
 )
@@ -107,7 +98,7 @@ private const val SHIM_TYPE_PARAM_SYMBOL_DESC =
 private const val DOS_EPOCH_MS = 315532800000L // 1980-01-01T00:00:00Z, reproducible jar entry mtime
 
 /**
- * Copies [inputJar] to [outputJar], rewriting Metro 1.6.0 class files whose FIR/IR/diagnostic
+ * Copies [inputJar] to [outputJar], rewriting Metro 1.6.1 class files whose FIR/IR/diagnostic
  * targets moved in Kotlin 2.5.20-dev-7220 and appending the shim classes from [shimsJar].
  */
 fun adaptMetroJar(inputJar: File, shimsJar: File, outputJar: File) {
@@ -126,12 +117,6 @@ fun adaptMetroJar(inputJar: File, shimsJar: File, outputJar: File) {
                     seen.add(entry.name)
                     val raw = src.getInputStream(entry).use { it.readBytes() }
                     val classRewritten = when (entry.name) {
-                        "dev/zacsweers/metro/compiler/fir/MetroDiagnostics.class",
-                        "dev/zacsweers/metro/compiler/circuit/CircuitDiagnostics.class",
-                        -> {
-                            rewritten.add(entry.name)
-                            rewriteConstantPoolUtf8(raw, DIAGNOSTIC_UTF8_MAP)
-                        }
                         "dev/zacsweers/metro/compiler/ir/graph/SyntheticGraphGenerator.class" -> {
                             rewritten.add(entry.name)
                             rewriteConstantPoolUtf8(raw, IR_INTERPRETER_UTF8_MAP)
@@ -176,9 +161,9 @@ fun adaptMetroJar(inputJar: File, shimsJar: File, outputJar: File) {
                                 ),
                             )
                         }
-                        "dev/zacsweers/metro/compiler/compat/k250_dev_10106/CompatContextImpl.class" -> {
+                        "dev/zacsweers/metro/compiler/compat/k250/CompatContextImpl.class" -> {
                             rewritten.add(entry.name)
-                            rewriteK250CompatContext10106(raw)
+                            rewriteK250CompatContext(raw)
                         }
                         "dev/zacsweers/metro/compiler/fir/MetroFirTypeResolver\$ExternalMetroFirTypeResolver.class",
                         "dev/zacsweers/metro/compiler/fir/MetroFirTypeResolver\$LocalMetroFirTypeResolver.class",
@@ -226,8 +211,6 @@ fun adaptMetroJar(inputJar: File, shimsJar: File, outputJar: File) {
         }
     }
     val expected = setOf(
-        "dev/zacsweers/metro/compiler/fir/MetroDiagnostics.class",
-        "dev/zacsweers/metro/compiler/circuit/CircuitDiagnostics.class",
         "dev/zacsweers/metro/compiler/ir/graph/SyntheticGraphGenerator.class",
         "dev/zacsweers/metro/compiler/fir/FirTypeReader.class",
         "dev/zacsweers/metro/compiler/fir/generators/AssistedFactoryFirGenerator.class",
@@ -235,7 +218,7 @@ fun adaptMetroJar(inputJar: File, shimsJar: File, outputJar: File) {
         "dev/zacsweers/metro/compiler/fir/generators/InjectedClassFirGenerator.class",
         "dev/zacsweers/metro/compiler/compat/k250_dev_6460/CompatContextImpl.class",
         "dev/zacsweers/metro/compiler/compat/k250_dev_7307/CompanionBlockMetadataRegistrar.class",
-        "dev/zacsweers/metro/compiler/compat/k250_dev_10106/CompatContextImpl.class",
+        "dev/zacsweers/metro/compiler/compat/k250/CompatContextImpl.class",
         "dev/zacsweers/metro/compiler/fir/MetroFirTypeResolver\$ExternalMetroFirTypeResolver.class",
         "dev/zacsweers/metro/compiler/fir/MetroFirTypeResolver\$LocalMetroFirTypeResolver.class",
     )
@@ -505,10 +488,10 @@ fun rewriteK250CompatContext6460(classBytes: ByteArray): ByteArray {
 }
 
 /**
- * Redirects `org/jetbrains/kotlin/fir/UtilsKt.copy$default` in `k250_dev_10106/CompatContextImpl.class`
+ * Redirects `org/jetbrains/kotlin/fir/UtilsKt.copy$default` in `k250/CompatContextImpl.class`
  * to [FirDeclarationStatusShim].
  */
-fun rewriteK250CompatContext10106(classBytes: ByteArray): ByteArray {
+fun rewriteK250CompatContext(classBytes: ByteArray): ByteArray {
     val parsed = parseClass(classBytes)
     fun utf8(index: Int): String = (parsed.cp[index] as CpEntry.Utf8).value
     var changed = 0
@@ -534,7 +517,7 @@ fun rewriteK250CompatContext10106(classBytes: ByteArray): ByteArray {
             }
         }
     }
-    require(changed == 1) { "expected 1 UtilsKt.copy\$default rewrite in k250_dev_10106/CompatContextImpl, got $changed" }
+    require(changed == 1) { "expected 1 UtilsKt.copy\$default rewrite in k250/CompatContextImpl, got $changed" }
     return serializeClass(parsed)
 }
 

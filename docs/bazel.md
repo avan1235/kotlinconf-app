@@ -395,15 +395,15 @@ Kotlin/Native counterparts (`plugins_native`):
   for `2.5.20-dev-7220`;
 - `//:compose_plugin` and `//:compose_native_plugin` — the Compose compiler of 2.4.21
   (`@maven_kotlinconf`) and of `2.5.20-dev-7220` (`http_file` from the Kotlin dev Maven repository);
-- `//:metro_plugin` and `//:metro_native_plugin` — Metro (1.6.0), with the options the Metro Gradle
+- `//:metro_plugin` and `//:metro_native_plugin` — Metro (1.6.1), with the options the Metro Gradle
   plugin sends by default for Kotlin 2.4 where they differ from the defaults of the compiler plugin
   itself: `contributes-as-inject=true` (the `@ContributesIntoMap` ViewModels and
   `@ContributesBinding` storages of `app/shared` have no `@Inject`, so without it the compiler
   rejects them), `enable-top-level-function-injection=true` and
-  `generate-contribution-hints-in-fir=true`. Metro 1.6.0 ships compatibility shims up to
-  `2.5.20-dev-4223`; `//bazel:metro_compat.bzl` (`metro_native_compiler_jar`, tested by
+  `generate-contribution-hints-in-fir=true`. Metro 1.6.1 ships compatibility shims up to
+  `2.5.20-dev-6103`; `//bazel:metro_compat.bzl` (`metro_native_compiler_jar`, tested by
   `//bazel/metro_compat/tests:adapter_test`) adapts a copy of the Metro compiler jar for the
-  internal FIR/IR/diagnostic symbol moves and signature changes between `2.5.20-dev-5510` and
+  internal FIR/IR/diagnostic symbol moves and signature changes between `2.5.20-dev-6103` and
   `2.5.20-dev-7220` so `//:metro_native_plugin` runs inside Kotlin/Native while JVM and Android use
   the unmodified jar. Metro comes before the Compose compiler in each platform's plugin list
   (`-Xcompiler-plugin-order`).

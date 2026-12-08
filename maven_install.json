@@ -4,7 +4,7 @@
     "ch.qos.logback:logback-classic": -298868467,
     "com.h2database:h2": 2037113602,
     "com.zaxxer:HikariCP": 173962819,
-    "dev.zacsweers.metro:compiler": 2010918387,
+    "dev.zacsweers.metro:compiler": 203463924,
     "io.insert-koin:koin-core-jvm": -1682445744,
     "io.insert-koin:koin-ktor-jvm": 1628340547,
     "io.insert-koin:koin-logger-slf4j": 1362467901,
@@ -72,7 +72,7 @@
     "com.squareup.okio:okio-jvm": 273505707,
     "com.typesafe:config": 163723576,
     "com.zaxxer:HikariCP": 2026766975,
-    "dev.zacsweers.metro:compiler": 1238588426,
+    "dev.zacsweers.metro:compiler": -276806042,
     "io.insert-koin:koin-core-jvm": -1879848985,
     "io.insert-koin:koin-ktor-jvm": 61114246,
     "io.insert-koin:koin-logger-slf4j": -1271195220,
@@ -382,9 +382,9 @@
     },
     "dev.zacsweers.metro:compiler": {
       "shasums": {
-        "jar": "2045042c4f1e7d1c9905bf269832af884d565d8f32468ddd8a9fddf218e54a6d"
+        "jar": "d203f6f6e4a8e9ddb4fbc27572211a598c4005c2a0859c22fc9ae97aee6c8ef7"
       },
-      "version": "1.6.0"
+      "version": "1.6.1"
     },
     "io.insert-koin:koin-core-jvm": {
       "shasums": {
@@ -2368,7 +2368,6 @@
       "com.zaxxer.hikari.util"
     ],
     "dev.zacsweers.metro:compiler": [
-      "_COROUTINE",
       "com.github.ajalt.colormath",
       "com.github.ajalt.colormath.internal",
       "com.github.ajalt.colormath.model",
@@ -2383,10 +2382,10 @@
       "dev.zacsweers.metro.compiler.compat.k240_dev_2124",
       "dev.zacsweers.metro.compiler.compat.k2420",
       "dev.zacsweers.metro.compiler.compat.k2420_dev_6138",
-      "dev.zacsweers.metro.compiler.compat.k250_dev_10106",
+      "dev.zacsweers.metro.compiler.compat.k250",
       "dev.zacsweers.metro.compiler.compat.k250_dev_6460",
       "dev.zacsweers.metro.compiler.compat.k250_dev_7307",
-      "dev.zacsweers.metro.compiler.compat.k2520_dev_4223",
+      "dev.zacsweers.metro.compiler.compat.k2520_dev_6103",
       "dev.zacsweers.metro.compiler.diagnostics",
       "dev.zacsweers.metro.compiler.diagnostics.render",
       "dev.zacsweers.metro.compiler.fir",
@@ -2399,7 +2398,6 @@
       "dev.zacsweers.metro.compiler.hilt",
       "dev.zacsweers.metro.compiler.internal",
       "dev.zacsweers.metro.compiler.ir",
-      "dev.zacsweers.metro.compiler.ir.cache",
       "dev.zacsweers.metro.compiler.ir.graph",
       "dev.zacsweers.metro.compiler.ir.graph.expressions",
       "dev.zacsweers.metro.compiler.ir.graph.reporting",
@@ -2438,12 +2436,6 @@
       "dev.zacsweers.metro.compiler.symbols",
       "dev.zacsweers.metro.compiler.tracing",
       "kotlinx.coroutines",
-      "kotlinx.coroutines.channels",
-      "kotlinx.coroutines.internal",
-      "kotlinx.coroutines.intrinsics",
-      "kotlinx.coroutines.scheduling",
-      "kotlinx.coroutines.selects",
-      "kotlinx.coroutines.sync",
       "metro.hints"
     ],
     "io.insert-koin:koin-core-jvm": [
@@ -3897,10 +3889,10 @@
         "dev.zacsweers.metro.compiler.compat.k240_dev_2124.CompatContextImpl$Factory",
         "dev.zacsweers.metro.compiler.compat.k2420.CompatContextImpl$Factory",
         "dev.zacsweers.metro.compiler.compat.k2420_dev_6138.CompatContextImpl$Factory",
-        "dev.zacsweers.metro.compiler.compat.k250_dev_10106.CompatContextImpl$Factory",
+        "dev.zacsweers.metro.compiler.compat.k250.CompatContextImpl$Factory",
         "dev.zacsweers.metro.compiler.compat.k250_dev_6460.CompatContextImpl$Factory",
         "dev.zacsweers.metro.compiler.compat.k250_dev_7307.CompatContextImpl$Factory",
-        "dev.zacsweers.metro.compiler.compat.k2520_dev_4223.CompatContextImpl$Factory"
+        "dev.zacsweers.metro.compiler.compat.k2520_dev_6103.CompatContextImpl$Factory"
       ],
       "org.jetbrains.kotlin.compiler.plugin.CommandLineProcessor": [
         "dev.zacsweers.metro.compiler.MetroCommandLineProcessor"

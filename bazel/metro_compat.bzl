@@ -1,12 +1,11 @@
 """metro_native_compiler_jar: adapts the Metro compiler plugin jar for the Kotlin/Native compiler release.
 
 rules_kotlin pins Kotlin/Native to a 2.5.20-dev build (for the Kotlin/Native Build Tools API) apart
-from the 2.4.21 JVM compiler toolchain, while Metro 1.6.0's built-in compatibility layer currently
-targets up to Kotlin 2.5.20-dev-4223. Between 2.5.20-dev-5510 and 2.5.20-dev-7220 seven sets of
-internal compiler symbols moved or changed signature:
+from the 2.4.21 JVM compiler toolchain, while Metro 1.6.1's built-in compatibility layer targets up
+to Kotlin 2.5.20-dev-6103 (which already drops the `KClass` parameter from
+`DiagnosticFactory{0,1,2}DelegateProvider.<init>`). Between 2.5.20-dev-6103 and 2.5.20-dev-7220 six
+sets of internal compiler symbols moved or changed signature:
 
-- `DiagnosticFactory{0,1,2}DelegateProvider.<init>` dropped its `KClass` parameter and switched from
-  `AbstractSourceElementPositioningStrategy` to `PositioningStrategyKind`;
 - `SourceElementPositioningStrategies` / `AbstractSourceElementPositioningStrategy` /
   `SourceElementPositioningStrategy` were replaced by `PositioningStrategyKinds` /
   `PositioningStrategyKind`;
