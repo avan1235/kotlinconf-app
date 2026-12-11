@@ -220,13 +220,15 @@ kt_multiplatform_library(
 )
 
 # The tests of the JVM, Android and iOS simulator: Gradle's commonTest, run on all three platforms,
-# and jvmTest, on the JVM only. kt_multiplatform_test declares `tests_jvm` (a kt_jvm_test),
-# `tests_android` (a kt_android_local_test, selecting the Android variants on the host through
-# @rules_kotlin//kotlin/settings:android), `tests_ios_lib` (a kt_native_xctest_library) and
-# `tests_ios` (an ios_unit_test running in the iOS simulator on macOS arm64, skipped elsewhere),
-# each a friend of the library of its platform (`shared_jvm`, `shared_android`, `shared_native`),
-# and the test_suite `tests`. The device target ios_arm64 is not listed: its tests would need a
-# signed bundle.
+# and jvmTest, on the JVM only. kt_multiplatform_test declares `tests_lib` (a testonly
+# kt_multiplatform_library whose per-platform targets `tests_lib_jvm`, `tests_lib_android` and
+# `tests_lib_native` are friends of `shared_jvm`, `shared_android` and `shared_native`), plus
+# source-free per-platform runners: `tests_jvm` (a kt_jvm_test), `tests_android` (a
+# kt_android_local_test, selecting the Android variants on the host through
+# @rules_kotlin//kotlin/settings:android), `tests_ios_lib` (a kt_native_xctest_library taking
+# `tests_lib_native` in `test_libraries`), `tests_ios` (an ios_unit_test running in the iOS
+# simulator on macOS arm64, skipped elsewhere), and the test_suite `tests`. The device target
+# ios_arm64 is not listed: its tests would need a signed bundle.
 TEST_DEPS = SHARED_API_DEPS + SHARED_DEPS + [
     KMP + name
     for name in [

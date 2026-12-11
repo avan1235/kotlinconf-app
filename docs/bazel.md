@@ -59,7 +59,7 @@ built, see [Unsupported](#unsupported).
 
 `MODULE.bazel` takes rules_kotlin, with its Kotlin Multiplatform rules and the `kmp_maven`
 extension, from a commit of the `kmp` branch of
-[JetBrains/rules_kotlin](https://github.com/JetBrains/rules_kotlin/tree/kmp) (`9b7736c8`), the
+[JetBrains/rules_kotlin](https://github.com/JetBrains/rules_kotlin/tree/kmp) (`0c4bce02`), the
 way the README of rules_kotlin installs an unreleased revision ("From HEAD (Bzlmod)"):
 
 ```starlark
@@ -87,7 +87,7 @@ Every Kotlin compilation in the workspace runs through the Kotlin Build Tools AP
   the JVM and Android `KotlinCompile` multiplex worker from `K2JVMCompiler` to
   `JvmCompilationOperation` (`kotlin-build-tools-impl` + `kotlin-compiler-embeddable` +
   `jvm-abi-gen` in a cached isolated classloader).
-- `experimental_native_build_tools_api` is on by default in rules_kotlin (`9b7736c8`): every
+- `experimental_native_build_tools_api` is on by default in rules_kotlin (`0c4bce02`): every
   `kt_native_library` compiles its `.klib` (and `.header.klib`) through
   `NativeKlibCompilationOperation` in-process on Kotlin/Native `2.5.20-dev-7220` (`konan_launcher`
   with `SharedApiClassesClassLoader`, producing byte-identical klibs to `konanc`; pass
@@ -383,7 +383,7 @@ reached a stable Kotlin release yet:
 - **2.4.21** on the JVM and Android toolchain (`KOTLIN` in `MODULE.bazel`, used for the Compose
   compiler plugin, `kotlin-stdlib` and `kotlin-test`);
 - **2.5.20-dev-7220** on Kotlin/Native (`KOTLIN_NATIVE` in `MODULE.bazel`, the default of
-  `kotlin_native` in rules_kotlin `9b7736c8`; rules_kotlin requires a Kotlin/Native release with the
+  `kotlin_native` in rules_kotlin `0c4bce02`; rules_kotlin requires a Kotlin/Native release with the
   Build Tools API, `2.5.20-dev-4986` or newer).
 
 Because compiler plugins execute inside the compiler of each platform, the root `BUILD.bazel`
@@ -549,16 +549,19 @@ The tests are a `kt_multiplatform_test` for `jvm`, `android` and `ios_simulator_
 `src/commonTest` (`ApplicationStorageImplMigrationTest`, 6 tests) for all three and `src/jvmTest`
 (`OkioAssetStorageTest`, 4 tests) in `srcs_jvm`, with `multiplatform-settings-test` and
 `kotlinx-coroutines-test` in `deps` and `kotlin-test-junit` + JUnit 4 in `deps_jvm` and
-`deps_android` (Kotlin/Native bundles its own `kotlin.test`):
+`deps_android` (Kotlin/Native bundles its own `kotlin.test`). The macro compiles the test sources
+into a testonly `kt_multiplatform_library` (`tests_lib`: `tests_lib_jvm`, `tests_lib_android`,
+`tests_lib_native`, each an associate of the corresponding `shared_*` library, plus
+`tests_lib.fragments`) and runs them with source-free per-platform test targets:
 
-- `tests_jvm` (`kt_jvm_test`, associate `shared_jvm`): runs all 10 tests on the host JVM;
-- `tests_android` (`kt_android_local_test`, associate `shared_android`, `minSdkVersion` 28 for
+- `tests_jvm` (`kt_jvm_test` running `tests_lib_jvm`): runs all 10 tests on the host JVM;
+- `tests_android` (`kt_android_local_test` running `tests_lib_android`, `minSdkVersion` 28 for
   `metrox-android`): runs the 6 common tests on the host JVM in rules_android's host hybrid mode,
   where `@rules_kotlin//kotlin/settings:android` selects the Android variants of `core`,
   `ui-components`, `shared` and `@kmp_maven`;
 - `tests_ios` (rules_apple's `ios_unit_test` over `tests_ios_lib`, a `kt_native_xctest_library`
-  with associate `shared_native`): runs the 6 common tests in the iOS simulator on macOS arm64
-  (`minimum_os_version = "16.0"`, skipped as incompatible on Linux), linking
+  running `tests_lib_native` via `test_libraries`): runs the 6 common tests in the iOS simulator on
+  macOS arm64 (`minimum_os_version = "16.0"`, skipped as incompatible on Linux), linking
   `@swiftpkg_firebase_ios_sdk//:FirebaseMessaging` with `-ObjC -lsqlite3` in `ios` for
   KMPNotifier's `FIRMessaging` reference (`kt_native_xctest_library` marks only the XCTest case
   `alwayslink`, so the Kotlin/Native `.a` archive links on demand without pulling Skiko's
@@ -571,7 +574,7 @@ bazel test //app/shared:tests --test_output=errors
 bazel build --platforms=//:arm64-v8a //app/shared:shared_android
 bazel build --platforms=@rules_kotlin//kotlin/native/platforms:ios_simulator_arm64 //app/shared:shared_native
 bazel run //app/shared:shared.fragments
-bazel run //app/shared:tests.fragments
+bazel run //app/shared:tests_lib.fragments
 ```
 
 `shared_native` is compatible with the configured konan targets alone (`konan_targets_compatibility`
